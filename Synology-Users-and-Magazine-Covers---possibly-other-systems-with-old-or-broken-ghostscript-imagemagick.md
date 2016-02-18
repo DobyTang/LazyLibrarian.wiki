@@ -3,25 +3,23 @@ If not, you will need to adjust the path in step 2
 
 1. ssh into your NAS
 
-2. Switch to your LazyLibrarian installation directory
+2. Switch to your LazyLibrarian installation directory  
      cd /volume1/@appstore/LazyLibrarian
 
-3. Download  a new version of GhostScript from here
-     wget
-https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs918/ghostscript-9.18-linux-x86_64.tgz
+3. Download  a new version of GhostScript from here  
+     wget https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs918/ghostscript-9.18-linux-x86_64.tgz
 
-4. Unpack the archive
+4. Unpack the archive  
      tar -xvf ghostscript-9.18-linux-x86_64.tgz
 
-5. Move the new ghostscript into the LazyLibrarian directory and change
-the name to gs
+5. Move the new ghostscript into the LazyLibrarian directory and change the name to gs  
      mv ghostscript-9.18-linux-x86_64/gs-918-linux_x86_64  gs
 
-6. Delete the unwanted files
+6. Delete the unwanted files  
      rm -rf ghostscript-9.18-linux-x86_64*
 
-7. Put /volume1/@appstore/LazyLibrarian/gsconvert.py in the config setting for
-"Conversion Program"
+7. Put /volume1/@appstore/LazyLibrarian/gsconvert.py  
+      in the config setting for "Conversion Program"
 
 That way we don't disturb any of the other software on Synology that
 might want a different version of gs, we use our own private copy.
