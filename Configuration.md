@@ -1,0 +1,364 @@
+#Web Interface
+##Server Details
+###Hostname
+Address of the machine this is running on. Default 0.0.0.0
+You probably don't need to change this
+###Port
+Port to point your browser at for the web interface. Default 5299
+eg localhost:5299
+###Web Root
+
+###Log Dir
+Where to store log files. We create a rolling log of 10 files, each around 200K
+Older log entries are deleted as necessary to stay in these limits.
+###Log Limit
+This is how many lines of log to keep in memory for the on-screen display.
+Larger logs use more memory and are slower to display.
+###Log Level
+0=Quiet, 1=Normal, 2=Debug
+Values larger than 2 are currently undefined and may change in later versions.
+Currently values larger than 2 mean the debug log is always on
+(it ignores the debug log button on the web interface)
+
+##Proxy Details
+If you are behind a proxy, set these values as appropriate
+###Proxy Host
+###Proxy Type
+
+##Access Control
+User name and password for logging into the web interface
+###User Name
+###Password
+
+##Startup
+###Launch Browser
+If ticked, launch a browser (or a new tab in a running browser) when LazyLibrarian starts up.
+Leave unticked if running on a headless server or if you don't want to log in at startup.
+
+##Appearance
+###Interface
+Currently LazyLibrarian is only shipped with a default interface.
+There is a much more modern interface at https://github.com/warlord0/lazylibrarian.bookstrap.git
+which is a work in progress, and works much better with smaller screens than the default. 
+It has many different themes available, and may be included in the main release at a later date.
+###Theme
+Choose the active theme here. Default is currently the only option.
+
+## Buttons
+###Show Jobs
+Display a pop-up listing currently active LazyLibrarian tasks and their next runtimes
+Also gives info on cache usage and a count of wanted/snatched items.
+Jobs that are not relevant are not run and will not be listed here.
+eg if nothing is marked "wanted" the search tasks won't be run
+###Restart Jobs
+Reschedule all currently active jobs. Needed after changing any of the job intervals
+
+#Import Options 
+##Book Search API
+Currently only supports GoodReads and GoogleBooks
+###GoodReads API
+Access key for GoodReads
+###GoogleBooks API
+If you have an access key for GoogleBooks, enter it here.
+GoogleBooks has a different range of books to GoodReads for some authors.
+Try both and see which suits your library best.
+ 
+##File Formats
+###eBooks
+Comma separated list of file extensions for eBooks. Default epub, mobi, pdf
+###Magazines
+Comma separated list of file extensions for Magazines. Default pdf
+Most magazines seem to be pdf
+
+##Language
+###Import Languages
+Comma separated country shortcodes for languages of books to add to the library:
+GoodReads e.g: eng, en-US, spa, ita
+GoogleBooks e.g: en, es, it
+Default: en, eng, en-US
+Try adding "Unknown" to list if GoodReads is missing results, or put "All" if you 
+don't want to check for language, but beware you could fill the library with lots of
+books in languages you can't read, as some of authors are translated into many languages.
+When you add an author to the database, LazyLibrarian uses this list to decide whether 
+to include a book or not. Books that say they are in a language that is not in this list
+will be ignored (unless language set to All). At the end of a library scan or adding an 
+author the log will say how many books were ignored for language reasons. If you have debug 
+logging on, each book that is ignored will be listed with the language we think it is.  
+GoodReads and GoogleBooks currently seem to have lots of books with "Unknown" language.
+Hopefully this will improve over time. LazyLibrarian tries to match as many as possible to
+a language using the book ISBN (if we know it) which reduces the unknown ones. We use LibraryThing
+for this. www.librarything.com
+
+###Reject List
+Comma separated list of words to reject. Default: audiobook, mp3
+Search results with any of these words in the title will be ignored
+###Languages for Month Names
+Comma separated list of language codes. Default: blank
+Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"
+We use this month name to decide how old the magazine is, and so whether to download it.
+English month names are built in. If you want to include French magazines, add fr_FR.utf8
+The language name needs to match the ones listed in your system locale (try locale -a to get
+a list of the languages installed on your machine) 
+
+#Download Settings
+#Usenet
+##Use SABnzbd+
+If this is ticked the following options become available
+###Host
+If your sabnzbd is running on the same machine as lazylibrarian, put localhost
+Otherwise put the ip address of the sabnzbd machine 
+###Port
+Port sabnzbd is listening on
+###Username
+Login details for sabnzbd
+###Password
+###Category
+Tell sabnzbd to save the books/magazines under this category
+###SubDir
+Path to sabnzbd if needed, eg if sabnzbd is host:port/subdir, put the subdir part here.
+Leave blank if sabnzbd is just at host:port 
+###Retention Max Age
+Ignore nzb results older than this
+
+##Use NZBGet
+If this is ticked the following options become available
+###Host
+If nzbget is running on the same machine as lazylibrarian, put localhost
+Otherwise put the ip address of the nzbget machine 
+###Username
+Login details for nzbget
+###Password
+###Category
+Tell NZBGet to save the books/magazines under this category
+###Priority
+nzbget download priority
+ 
+##Use NZB BlackHole
+If your nzb downloader monitors a directory for nzb files, tick this 
+###NZB Blackhole Directory
+This is the directory your downloader should look in, LazyLibrarian will
+put nzb files in here to be collected.
+
+#Torrents
+##Use Deluge
+Tick this if you use deluge to download torrents
+###Host
+If deluge is on the same machine as lazylibrarian, put localhost
+Otherwise put the ip address of the nzbget machine
+###Port
+Port that deluge is listening on
+###Username
+Login details for deluge
+###Password
+
+##Use Transmission
+Tick this to use Transmission to download torrents
+###Host:Port
+Address:port of the transmission daemon. Not sure why transmission has host:port
+as one option and the other downloaders have host and port as separate entries.
+This may change in a later release of LazyLibrarian. 
+If transmission is on the same machine as lazylibrarian, put localhost:port_number
+Otherwise put the ip address of the transmission_daemon:port_number
+###Username
+Login details for transmission
+###Password
+
+##Use uTorrent
+Tick this to use uTorrent to download torrents
+###Host
+URL of the uTorrent downloader
+###Username
+Login details for uTorrent
+###Password
+###Label
+Save books/magazines with this label
+
+##Use qBitTorrent
+Tick this to use qBitTorrent to download torrents
+###Host
+URL of the qBitTorrent downloader
+###Username
+Login details for qBitTorrent
+###Password
+###Label
+Save books/magazines with this label
+
+##Use Torrent Blackhole
+If your torrent downloader monitors a directory for torrent files, tick this
+###Torrent Blackhole Directory
+This is the directory your downloader should look in, LazyLibrarian will
+put nzb files in here to be collected.
+###Minimum Seeders
+Reject torrents if less than this number of seeders
+###Directory
+LazyLibrarian expects the downloaders to put books/magazines here
+ 
+#Providers
+##Newznab Providers
+For each newznab provider, enter the following details. When you fill a provider slot
+and save it, a new empty slot appears for another entry.
+###URL
+eg https://api.nzbplanet.net
+###API
+Your personal api as supplied by the newznab provider
+###Newznab or nZEDb
+Newznab and nZEDb use different categories for ebooks and magazines, if unsure use newznab, most are newznab.
+If you get errors in the log from newznab searches saying "unknown function", try nZEDb
+
+##Torznab Providers
+Torznab is a method for indexing and searching torrents. See https://github.com/Jackett/Jackett
+###URL
+URL of the torznab/jackett indexer
+###API
+Your api key for the torznab/jackett indexer
+
+##RSS Providers
+Only plain rss feeds or rss feeds with embedded credentials are known to work, eg http://kat.cr/books/?rss=1
+https://www.usenet-crawler.com/rss?t=7020&dl=1&i=xxxxxx&r=xxxxxxxxxxxxxxxxxxxxxxxx
+Feedback on other sites would be appreciated
+###URL
+URL of feed, or feed with embedded credentials
+###Username
+Login details are currently unused, pass credentials in the url if needed
+###Password
+
+##Torrent Providers
+Currently only KickAssTorrents is known to work.
+Feedback on other sites would be appreciated.
+###KAT
+Default: kat.cr
+Feel free to try other sites in this box and let us know what works.
+
+#Search and Processing
+##Intervals
+###NZB/Tor search
+How often to search nzb or tor providers for wanted books/magazines
+###RSS Search
+How often to search rss feeds for wanted books/magazines
+###Post Processing
+When items have been found and sent to the downloaders, how often should we check the download directory
+to see if they have arrived. If there are no items marked as "snatched" this job will not be run.
+###Version Check
+How often to check for a new LazyLibrarian version
+
+##Folders
+###Base Destination Folder
+This is where you store your book library. May be an existing shared Calibre Library.
+###Alternate Import/Export Folder
+Temporary directory to import new ebooks, one at a time. LazyLibrarian may delete the directory after importing.
+Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
+Wishlists are csv files containing author,book_title,isbn  
+###eBook Destination Folder
+Naming style when creating new subdirectories in the book library (a.k.a. the base destination folder)
+###eBook Destination File
+Naming style for new books in the above folder
+###Keep Original Files
+If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
+_copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
+downloaded versions will be deleted. 
+###Calibre Auto Add
+If you use calibre, tick this to have downloaded books added into the calibre library. Set calibre to
+watch this directory for new books arriving. This should _not_ be ticked if your base destination folder 
+is already an existing calibre library or you will try to add books twice.
+###Magazine Destination Folder
+Naming style for magazine folders, either inside the book library, or in a separate folder
+###Magazine Destination File
+Naming style for new magazine issues in the above folder
+###Magazines Inside Book Folder
+Leave unticked if the magazine folder is a full path to a directory.
+Tick if the magazine folder is a sub-folder inside the book library.
+Magazine sub-folder names should start with an underscore so we can identify them as containing 
+magazines rather than books,so ignore them on a book scan.
+
+##Cache
+###Expire After
+Author and book details from googlebooks and goodreads are cached to reduce calls to their servers.
+The servers have access limits, both speed of access and number of hits per day. Caching results means
+we should stay well under the limits. 
+If our cached entries are older than this number of days, we will reload the details from the servers.
+###Match Ratio
+When comparing results from torrent and nzb searches, how accurate do we want to match the names.
+We need a bit if "wiggle room" to cater for different accents on characters, different spellings of 
+author names, eg JRR Tolkien is the same as J. R. R. Tolkien  but if we set this figure too low we will
+get matches against the wrong books, so it's configurable. Somewhere around 80% to 90% works well for me.
+###Conversion Program
+When we download a magazine, we can create a cover image from the first page. If you don't want covers,
+put None in here. If you have Imagemagick installed on your LazyLibrarian machine we can use the convert
+program that is part of imagemagick to create the covers. If your python installation includes either 
+PythonMagick or Wand we can use those interfaces automatically. If your python doesn't have the interface
+libraries and you don't want to install them, you can put the full path to "convert" in here and we can 
+use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
+ghostscript which imagemagick uses. In this case there is another work-around. There is a python script 
+in the LazyLibrarian folder that can call a newer version of ghostscript directly. 
+Download a current version of ghostscript for your machine from http://www.ghostscript.com/download/gsdnld.html. Unpack it, make sure it works. Just ghostscript --version will do.
+Place it in the Lazylibrarian folder alongside gsconvert.py and rename it to gs
+In the Conversion Program box, put the full path to gsconvert.py
+###Full Scan
+If this is ticked, when you do a library scan it will check all the books in the library and remove "Open" status for any that have been deleted since the last scan. 
+###One Book Per Directory
+If you keep multiple versions of the same book in your library, eg a mobi and an epub in the same folder, tick this box. LazyLibrarian will then only create one entry per book in it's database.
+###Add Authors
+When scanning the library, if a book is found by an author who isn't already in the database, should 
+LazyLibrarian add the author or not
+###Missing Book Status
+When you scan the library or add an author, if a book has been removed since the last scan what should we 
+set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
+"I've got it, but it's not in the same place as before" 
+###New Book Status
+When you scan the library or add an author, what status should we set all the books to. That's all the 
+books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
+you do a library scan you probably don't want "Wanted" as it will try to download every book by every author 
+(except the books you've already got in your library). You might want "Wanted" on subsequent scans to auto
+grab new books, or on adding a new author to grab all their books. 
+
+#Notifications
+For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
+downloaders. Notify on Download sends a message when a snatched book/magazine has been successfully
+added to the library. Some notifiers have the ability to send a test message to check the notifications
+work. For notifiers that can send to multiple devices, the test message will return a list of device IDs.
+##Enable Twitter Notifications
+###Notify on Snatch
+###Notify on Download
+###Request Authorisation
+###Twitter Key
+###Verify Key
+###Test Twitter
+
+##Enable Boxcar Notifications
+###Notify on Snatch
+###Notify on Download
+###Boxcar Token
+
+##Enable Pushbullet Notifications
+###Notify on Snatch
+###Notify on Download
+###Pushbullet API
+###Device ID
+###Test Pushbullet
+
+##Enable Pushover Notifications
+###Notify on Snatch
+###Notify on Download
+###Pushover API
+###Keys
+###Device
+###Priority
+###Test Pushover
+
+##Enable AndroidPN
+###Notify on Snatch
+###Notify on Download
+###Broadcast
+###AndroidPN Notification URL
+###Username
+###Test AndroidPN
+
+##Enable NotifyMyAndroid
+###Notify on Snatch
+###Notify on Download
+###API key
+###Priority
+###Test NMA
+
+
+
