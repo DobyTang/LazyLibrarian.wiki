@@ -1,4 +1,7 @@
-This assumes your LazyLibrarian installation is in /volume1/@appstore/LazyLibrarian
+#This is a workaround for Magazine Covers on Synology NAS
+###Possibly applies to other systems with old or broken ghostscript or imagemagick
+ 
+It assumes your LazyLibrarian installation is in /volume1/@appstore/LazyLibrarian
 If not, you will need to adjust the path in step 2
 
 1. ssh into your NAS
