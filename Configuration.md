@@ -1,8 +1,8 @@
 #Web Interface
 ##Server Details
 ###Hostname
-Address of the machine this is running on. Default 0.0.0.0
-You probably don't need to change this
+Address of the machine LazyLibrarian is running on. Default 0.0.0.0
+You probably don't need to change this.
 ###Port
 Port to point your browser at for the web interface. Default 5299
 eg localhost:5299
@@ -33,7 +33,7 @@ User name and password for logging into the web interface
 ##Startup
 ###Launch Browser
 If ticked, launch a browser (or a new tab in a running browser) when LazyLibrarian starts up.
-Leave unticked if running on a headless server or if you don't want to log in at startup.
+Leave unticked if running LazyLibrarian on a headless server or if you don't want to log in at startup.
 
 ##Appearance
 ###Interface
@@ -42,7 +42,7 @@ There is a much more modern interface at https://github.com/warlord0/lazylibrari
 which is a work in progress, and works much better with smaller screens than the default. 
 It has many different themes available, and may be included in the main release at a later date.
 ###Theme
-Choose the active theme here. Default is currently the only option.
+Choose the active theme here. Default is currently the only option unless you install the "bookstrap" one yourself. Instructions for installing it are at https://github.com/warlord0/lazylibrarian.bookstrap.git
 
 ## Buttons
 ###Show Jobs
@@ -50,6 +50,7 @@ Display a pop-up listing currently active LazyLibrarian tasks and their next run
 Also gives info on cache usage and a count of wanted/snatched items.
 Jobs that are not relevant are not run and will not be listed here.
 eg if nothing is marked "wanted" the search tasks won't be run
+if nothing is marked "snatched" the post-process task won't run
 ###Restart Jobs
 Reschedule all currently active jobs. Needed after changing any of the job intervals
 
@@ -213,7 +214,8 @@ URL of the torznab/jackett indexer
 Your api key for the torznab/jackett indexer
 
 ##RSS Providers
-Only plain rss feeds or rss feeds with embedded credentials are known to work, eg http://kat.cr/books/?rss=1
+Only plain rss feeds or rss feeds with embedded credentials are known to work, eg  
+http://kat.cr/books/?rss=1  
 https://www.usenet-crawler.com/rss?t=7020&dl=1&i=xxxxxx&r=xxxxxxxxxxxxxxxxxxxxxxxx
 Feedback on other sites would be appreciated
 ###URL
@@ -259,7 +261,7 @@ downloaded versions will be deleted.
 ###Calibre Auto Add
 If you use calibre, tick this to have downloaded books added into the calibre library. Set calibre to
 watch this directory for new books arriving. This should _not_ be ticked if your base destination folder 
-is already an existing calibre library or you will try to add books twice.
+is already an existing calibre library or you will end up with two copies of each book.
 ###Magazine Destination Folder
 Naming style for magazine folders, either inside the book library, or in a separate folder
 ###Magazine Destination File
@@ -288,22 +290,19 @@ program that is part of imagemagick to create the covers. If your python install
 PythonMagick or Wand we can use those interfaces automatically. If your python doesn't have the interface
 libraries and you don't want to install them, you can put the full path to "convert" in here and we can 
 use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
-ghostscript which imagemagick uses. In this case there is another work-around. There is a python script 
-in the LazyLibrarian folder that can call a newer version of ghostscript directly. 
-Download a current version of ghostscript for your machine from http://www.ghostscript.com/download/gsdnld.html. Unpack it, make sure it works. Just ghostscript --version will do.
-Place it in the Lazylibrarian folder alongside gsconvert.py and rename it to gs
-In the Conversion Program box, put the full path to gsconvert.py
+ghostscript which imagemagick uses. In this case there is another work-around. See the "Synology Users" wiki entry.
 ###Full Scan
 If this is ticked, when you do a library scan it will check all the books in the library and remove "Open" status for any that have been deleted since the last scan. 
 ###One Book Per Directory
-If you keep multiple versions of the same book in your library, eg a mobi and an epub in the same folder, tick this box. LazyLibrarian will then only create one entry per book in it's database.
+If you keep multiple versions of the same book in your library, eg a mobi and an epub in the same folder, tick this box. LazyLibrarian will then scan faster, as it will only process one book per folder.
 ###Add Authors
 When scanning the library, if a book is found by an author who isn't already in the database, should 
-LazyLibrarian add the author or not
+LazyLibrarian add the author and all their books to the database.
 ###Missing Book Status
 When you scan the library or add an author, if a book has been removed since the last scan what should we 
 set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
-"I've got it, but it's not in the same place as before" 
+"I've got it, but I've moved it since you last looked"  "Skipped" and "Ignored" can be used to filter books
+into ones you don't want (yet) and ones you never want.  
 ###New Book Status
 When you scan the library or add an author, what status should we set all the books to. That's all the 
 books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
@@ -314,8 +313,7 @@ grab new books, or on adding a new author to grab all their books.
 #Notifications
 For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
 downloaders. Notify on Download sends a message when a snatched book/magazine has been successfully
-added to the library. Some notifiers have the ability to send a test message to check the notifications
-work. For notifiers that can send to multiple devices, the test message will return a list of device IDs.
+downloaded and added to the library. Some notifiers have the ability to send a test message to check the notifications work. For notifiers that can send to multiple devices, the test message will return a list of device IDs.
 ##Enable Twitter Notifications
 ###Notify on Snatch
 ###Notify on Download
@@ -359,6 +357,3 @@ work. For notifiers that can send to multiple devices, the test message will ret
 ###API key
 ###Priority
 ###Test NMA
-
-
-
