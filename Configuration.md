@@ -10,10 +10,12 @@ eg localhost:5299
 
 ###Log Dir
 Where to store log files. We create a rolling log of 10 files, each around 200K
+The number of log files and maximum size are configurable in the config.ini file
+but not on the web interface.
 Older log entries are deleted as necessary to stay in these limits.
 ###Log Limit
 This is how many lines of log to keep in memory for the on-screen display.
-Larger logs use more memory and are slower to display.
+Larger screen logs use more memory and are slower to display.
 ###Log Level
 0=Quiet, 1=Normal, 2=Debug
 Values larger than 2 are currently undefined and may change in later versions.
@@ -37,13 +39,11 @@ Leave unticked if running LazyLibrarian on a headless server or if you don't wan
 
 ##Appearance
 ###Interface
-Currently LazyLibrarian is only shipped with a default interface.
-There is a much more modern interface at https://github.com/warlord0/lazylibrarian.bookstrap.git
+Currently LazyLibrarian ships with it's old default interface and a much more modern interface called "bookstrap" from https://github.com/warlord0/lazylibrarian.bookstrap.git
 which is a work in progress, and works much better with smaller screens than the default. 
-It has many different themes available, and may be included in the main release at a later date.
+It has many different themes available, the bookstrap theme selector is not visible in the default theme.
 ###Theme
-Choose the active theme here. Default is currently the only option unless you install the "bookstrap" one yourself. Instructions for installing it are at https://github.com/warlord0/lazylibrarian.bookstrap.git
-
+Choose the active theme here. Default or Bookstrap
 ## Buttons
 ###Show Jobs
 Display a pop-up listing currently active LazyLibrarian tasks and their next runtimes
@@ -98,7 +98,7 @@ Comma separated list of language codes. Default: blank
 Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"
 We use this month name to decide how old the magazine is, and so whether to download it.
 English month names are built in. If you want to include French magazines, add fr_FR.utf8
-The language name needs to match the ones listed in your system locale (try locale -a to get
+The language name, eg "fr_FR.utf8" needs to match the ones listed in your system locale (try locale -a to get
 a list of the languages installed on your machine) 
 
 #Download Settings
@@ -217,7 +217,7 @@ Your api key for the torznab/jackett indexer
 Only plain rss feeds or rss feeds with embedded credentials are known to work, eg  
 http://kat.cr/books/?rss=1  
 https://www.usenet-crawler.com/rss?t=7020&dl=1&i=xxxxxx&r=xxxxxxxxxxxxxxxxxxxxxxxx  
-Feedback on other sites would be appreciated
+Feedback on other sites (working or not) would be appreciated
 * URL  
 URL of feed, or feed with embedded credentials
 * Username  
@@ -226,7 +226,7 @@ Login details are currently unused, pass credentials in the url if needed
 
 ##Torrent Providers
 Currently only KickAssTorrents is known to work.
-Feedback on other sites would be appreciated.
+Feedback on other sites (working or not) would be appreciated.
 * KAT  
 Default: kat.cr
 Feel free to try other sites in this box and let us know what works.
@@ -275,7 +275,7 @@ magazines rather than books,so we ignore them on a book scan.
 ##Miscellaneous
 * Cache Expire After  
 Author and book details from googlebooks and goodreads are cached to reduce calls to their servers.
-The servers have access limits, both speed of access and number of hits per day. Caching results means
+The servers have access limits, both frequency of access and number of hits per day. Caching results means
 we should stay well under the limits. 
 If our cached entries are older than this number of days, we will reload the details from the servers.
 * Match Ratio  
@@ -287,14 +287,12 @@ get matches against the wrong books, so it's configurable. Somewhere around 80% 
 When we download a magazine, we can create a cover image from the first page. If you don't want covers,
 put _None_ in here. If you have Imagemagick installed on your LazyLibrarian machine we can use the convert
 program that is part of imagemagick to create the covers. If your python installation includes either 
-PythonMagick or Wand we can use those interfaces automatically. If your python doesn't have the interface
-libraries and you don't want to install them, you can put the full path to "convert" in here and we can 
-use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
+PythonMagick or Wand we can detect and use those interfaces automatically. If your python doesn't have the interface libraries and you don't want to install them, you can put the full path to "convert" in here and we can use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
 ghostscript which imagemagick uses. In this case there is another work-around. See the "Synology Users" wiki entry.
 * Full Scan  
-If this is ticked, when you do a library scan it will check all the books in the library and remove "Open" status for any that have been deleted since the last scan. 
+If this is ticked, when you do a library scan it will check all the books in the library and remove the "Open" status on the database entries for any books that have been deleted since the last scan. 
 * One Book Per Directory  
-If you keep multiple versions of the same book in your library, eg a mobi and an epub in the same folder, tick this box. LazyLibrarian will then scan faster, as it will only process one book per folder.
+If you keep multiple versions of the same book in your library, eg a mobi and an epub of the same book in the same folder, tick this box. LazyLibrarian will then scan faster, as it will only process one book per folder.
 * Add Authors  
 When scanning the library, if a book is found by an author who isn't already in the database, should 
 LazyLibrarian add the author and all their books to the database.
@@ -306,9 +304,7 @@ into ones you don't want (yet) and ones you never want.
 * New Book Status  
 When you scan the library or add an author, what status should we set all the books to. That's all the 
 books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
-you do a library scan you probably don't want "Wanted" as it will try to download every book by every author 
-(except the books you've already got in your library). You might want "Wanted" on subsequent scans to auto
-grab new books, or on adding a new author to grab all their books. 
+you do a library scan you probably don't want to set "Wanted" as it will try to download every book by every author (except the books you've already got in your library). You might want to put "Wanted" on subsequent scans to auto-grab new books, or on adding a single new author to grab all their books. 
 
 #Notifications
 For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
