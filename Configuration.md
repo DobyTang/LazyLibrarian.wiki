@@ -170,7 +170,7 @@ Login details for transmission
 Tick this to use uTorrent to download torrents
 * Host  
 URL of the uTorrent downloader  
-* Port
+* Port  
 Port uTorrent is listening on
 * Username  
 Login details for uTorrent
