@@ -126,7 +126,7 @@ If this is ticked the following options become available
 * Host  
 If nzbget is running on the same machine as lazylibrarian, put localhost  
 Otherwise put the ip address of the nzbget machine
-* Port
+* Port  
 Port NZBGet is listening on 
 * Username  
 Login details for nzbget
