@@ -1,7 +1,7 @@
 #Web Interface
 ##Server Details
 ###Hostname
-Address of the machine LazyLibrarian is running on. Default 0.0.0.0
+Address of the machine LazyLibrarian is running on. Default 0.0.0.0  
 You probably don't need to change this.
 ###Port
 Port to point your browser at for the web interface. Default 5299
