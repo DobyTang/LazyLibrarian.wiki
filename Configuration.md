@@ -125,7 +125,9 @@ Ignore nzb results older than this
 If this is ticked the following options become available
 * Host  
 If nzbget is running on the same machine as lazylibrarian, put localhost  
-Otherwise put the ip address of the nzbget machine 
+Otherwise put the ip address of the nzbget machine
+* Port
+Port NZBGet is listening on 
 * Username  
 Login details for nzbget
 * Password
@@ -154,12 +156,12 @@ Login details for deluge
 
 ##Use Transmission
 Tick this to use Transmission to download torrents
-* Host:Port  
-Address:port of the transmission daemon. Not sure why transmission has host:port
-as one option and the other downloaders have host and port as separate entries.
-This may change in a later release of LazyLibrarian.  
-If transmission is on the same machine as lazylibrarian, put localhost:port_number  
-Otherwise put the ip address of the transmission_daemon:port_number
+* Host  
+Address of the transmission daemon.  
+If transmission is on the same machine as lazylibrarian, put localhost  
+Otherwise put the ip address of the transmission_daemon  
+* Port  
+Port transmission is listening on  
 * Username  
 Login details for transmission
 * Password
@@ -167,7 +169,9 @@ Login details for transmission
 ##Use uTorrent
 Tick this to use uTorrent to download torrents
 * Host  
-URL of the uTorrent downloader
+URL of the uTorrent downloader  
+* Port
+Port uTorrent is listening on
 * Username  
 Login details for uTorrent
 * Password  
@@ -177,7 +181,9 @@ Save books/magazines with this label
 ##Use qBitTorrent
 Tick this to use qBitTorrent to download torrents
 * Host  
-URL of the qBitTorrent downloader
+URL of the qBitTorrent downloader  
+* Port  
+Port qBitTorrent is listening on
 * Username  
 Login details for qBitTorrent
 * Password  
@@ -201,10 +207,9 @@ and save it, a new empty slot appears for another entry.
 * URL  
 eg https://api.nzbplanet.net
 * API  
-Your personal api as supplied by the newznab provider
-* Newznab or nZEDb  
-Newznab and nZEDb use different categories for ebooks and magazines, if unsure use newznab, most are newznab.
-If you get errors in the log from newznab searches saying "unknown function", try nZEDb
+Your personal api as supplied by the newznab provider  
+Newznab and nZEDb use different categories for ebooks and magazines. LazyLibrarian queries them for capabilities, but not all providers give enough info.
+If you get errors in the log from newznab searches saying "unknown function", please report it so we can fix it.
 
 ##Torznab Providers
 Torznab is a method for indexing and searching torrents. See https://github.com/Jackett/Jackett
