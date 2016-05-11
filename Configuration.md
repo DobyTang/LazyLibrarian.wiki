@@ -102,6 +102,7 @@ The language name, eg "fr_FR.utf8" needs to match the ones listed in your system
 a list of the languages installed on your machine) 
 
 #Download Settings
+All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
 #Usenet
 ##Use SABnzbd+
 If this is ticked the following options become available
@@ -144,15 +145,16 @@ put nzb files in here to be collected.
 
 #Torrents
 ##Use Deluge
-Tick this if you use deluge to download torrents
+Tick this if you use deluge to download torrents.  There are two methods of talking to deluge,  via the daemon,  or via the webui. If you provide a username and password LazyLibrarian will use the daemon, if you just provide a password and leave username blank then LazyLibrarian will use the webui.  
 * Host  
 If deluge is on the same machine as lazylibrarian, put localhost  
 Otherwise put the ip address of the nzbget machine
 * Port  
 Port that deluge is listening on
 * Username  
-Login details for deluge
+Only used for deluge daemon
 * Password
+Needed for both daemon and webui
 
 ##Use Transmission
 Tick this to use Transmission to download torrents
