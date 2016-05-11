@@ -153,7 +153,7 @@ Otherwise put the ip address of the nzbget machine
 Port that deluge is listening on
 * Username  
 Only used for deluge daemon
-* Password
+* Password  
 Needed for both daemon and webui
 
 ##Use Transmission
