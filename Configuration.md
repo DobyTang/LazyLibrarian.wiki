@@ -1,4 +1,4 @@
-#Web Interface
+#Interface
 ##Server Details
 ###Hostname
 Address of the machine LazyLibrarian is running on. Default 0.0.0.0  
@@ -36,6 +36,9 @@ User name and password for logging into the web interface
 ###Launch Browser
 If ticked, launch a browser (or a new tab in a running browser) when LazyLibrarian starts up.
 Leave unticked if running LazyLibrarian on a headless server or if you don't want to log in at startup.
+###Enable API
+If ticked, allow api access to LazyLibrarian, see wiki api page for details.  
+Current api is displayed, or you can generate a new api key or edit the generated one.
 
 ##Appearance
 ###Interface
@@ -54,7 +57,7 @@ if nothing is marked "snatched" the post-process task won't run
 ###Restart Jobs
 Reschedule all currently active jobs. Needed after changing any of the job intervals
 
-#Import Options 
+#Importing 
 ##Book Search API
 Currently only supports GoodReads and GoogleBooks
 ###GoodReads API
@@ -90,18 +93,14 @@ Hopefully this will improve over time. LazyLibrarian tries to match as many as p
 a language using the book ISBN (if we know it) which reduces the unknown ones. We use LibraryThing
 for this. www.librarything.com
 
-###Reject List
-Comma separated list of words to reject. Default: audiobook, mp3
-Search results with any of these words in the title will be ignored
 ###Languages for Month Names
 Comma separated list of language codes. Default: blank
 Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"
 We use this month name to decide how old the magazine is, and so whether to download it.
 English month names are built in. If you want to include French magazines, add fr_FR.utf8
-The language name, eg "fr_FR.utf8" needs to match the ones listed in your system locale (try locale -a to get
-a list of the languages installed on your machine) 
+The language name, eg "fr_FR.utf8" needs to exactly match the ones listed in your system locale (try locale -a to get a list of the languages installed on your machine) 
 
-#Download Settings
+#Downloaders
 All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
 #Usenet
 ##Use SABnzbd+
@@ -238,7 +237,7 @@ Feedback on other sites (working or not) would be appreciated.
 Default: kat.cr
 Feel free to try other sites in this box and let us know what works.
 
-#Search and Processing
+#Processing
 ##Intervals
 * NZB/Tor search  
 How often to search nzb or tor providers for wanted books/magazines
@@ -278,7 +277,6 @@ Leave unticked if the magazine folder is a full path to a directory.
 Tick if the magazine folder is a sub-folder inside the book library.
 Magazine sub-folder names should start with an underscore so we can identify them as containing 
 magazines rather than books,so we ignore them on a book scan.
-
 ##Miscellaneous
 * Cache Expire After  
 Author and book details from googlebooks and goodreads are cached to reduce calls to their servers.
@@ -290,6 +288,11 @@ When comparing results from torrent and nzb searches, how accurate do we want to
 We need a bit if "wiggle room" to cater for different accents on characters, different spellings of 
 author names, eg JRR Tolkien is the same as J. R. R. Tolkien  but if we set this figure too low we will
 get matches against the wrong books, so it's configurable. Somewhere around 80% to 90% works well for me.
+* Git Program
+Full pathname to git if not found in your system path. 
+Used to check your LazyLibrarian version is up-to-date. If you don't already have git you can download it from 
+https://git-scm.com/download/win
+
 * Conversion Program  
 When we download a magazine, we can create a cover image from the first page. If you don't want covers,
 put _None_ in here. If you have Imagemagick installed on your LazyLibrarian machine we can use the convert
@@ -361,7 +364,7 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * Priority
 * Test NMA
 
-#Search Categories
+#Categories
 You only need to change these settings if auto-detection fails or returns incorrect values. If you make any alterations, tick the lock button to prevent reloading values from the provider. Settings are reloaded according to the main cache expiry setting, or whenever the provider host name changes. To force a reload, edit the provider host name, save, then put the provider host name back. On next book search the values will be reloaded from the provider. Many sites do not correctly report their capabilities to us. Most newznab sites support book search but don't say so, but we try anyway. Most nzedb servers do not support book search, so we don't try on those. If you get a message in the logs saying "unknown parameter" or "incorrect parameter" it's probably because that provider can't do a book search so edit this field and leave it blank. Do not blank the category numbers for books or magazines as these are also used in some general searches. There is no specific magazine search in either type of provider yet, so leave this blank for now.  
 ##For each provider
 * Tick box to lock settings - prevents reloading on cache expiry time
@@ -371,3 +374,27 @@ You only need to change these settings if auto-detection fails or returns incorr
 * Magazine search - normally blank, no specific magazine search available yet
 * Book categories - varies from provider to provider, 7000 range for newznab, 8000 range for nzedb
 * Magazine categories - varies, usually a sub-category of books
+
+#Filters
+##Book Reject List
+Comma separated list of words to reject:
+Search results with any of these words in the title will be ignored
+Default: audiobook, mp3
+When the downloaders return a list of results, you can filter out ones you don't want using this list. Works by looking for rejected words in the titles returned by the downloaders. Will not reject words that are in the title you asked for, or in the authors name. 
+##Magazine Reject Lists
+Each magazine has it's own reject list. Useful where magazine titles are subsets of another title, or where there are international variants of a magazine. Default is blank as most magazines don't need any filtering, just the name.   
+Example 1:  
+You want to download "Edge" The downloaders return...  
+Edge TruePDF-July 2016  
+Pacific Edge-April June 2016  
+Living Edge TruePDF-May 2016  
+In the reject list for Edge you would put Pacific, Living  to prevent these being grabbed  
+Example 2:  
+You want to download GQ  The downloaders return...  
+GQ May 2016
+GQ India May 2016
+GQ USA May 2016
+British GQ May 2016
+In the reject list you would put India, USA, British
+If you want to download GQ India, put that as the title, no reject list needed.
+ 
