@@ -391,10 +391,11 @@ Living Edge TruePDF-May 2016
 In the reject list for Edge you would put Pacific, Living  to prevent these being grabbed  
 Example 2:  
 You want to download GQ  The downloaders return...  
-GQ May 2016
-GQ India May 2016
-GQ USA May 2016
-British GQ May 2016
-In the reject list you would put India, USA, British
+GQ May 2016  
+GQ India May 2016  
+GQ USA May 2016  
+British GQ May 2016  
+In the reject list you would put India, USA, British  
+  
 If you want to download GQ India, put that as the title, no reject list needed.
  
