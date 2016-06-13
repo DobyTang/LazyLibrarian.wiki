@@ -292,8 +292,8 @@ When comparing results from torrent and nzb searches, how accurate do we want to
 We need a bit if "wiggle room" to cater for different accents on characters, different spellings of 
 author names, eg JRR Tolkien is the same as J. R. R. Tolkien  but if we set this figure too low we will
 get matches against the wrong books, so it's configurable. Somewhere around 80% to 90% works well for me.
-* Git Program
-Full pathname to git if not found in your system path. 
+* Git Program  
+Full pathname to git if not found in your system path.   
 Used to check your LazyLibrarian version is up-to-date. If you are running on Windows and don't already have git you can download it from 
 https://git-scm.com/download/win
 
