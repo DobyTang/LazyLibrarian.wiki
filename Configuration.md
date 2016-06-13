@@ -56,6 +56,8 @@ eg if nothing is marked "wanted" the search tasks won't be run
 if nothing is marked "snatched" the post-process task won't run
 ###Restart Jobs
 Reschedule all currently active jobs. Needed after changing any of the job intervals
+###Check Version
+We automatically check LazyLibrarian is up to date every time you start it, and every few days according to the Version Check Interval in your config file. This button will confirm if you are up to date, or show a list of recent commits if you are not running the current version. 
 
 #Importing 
 ##Book Search API
