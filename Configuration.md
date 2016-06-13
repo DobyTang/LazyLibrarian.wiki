@@ -401,8 +401,9 @@ GQ USA May 2016
 British GQ May 2016  
 In the reject list you would put India, USA, British  
   
-If you want to download GQ India, put that as the title, no reject list needed.  
+If you want to download GQ India, or GQ USA, just put that as the title, no reject list needed.  
   
-If you know in advance which words you want to reject, you can pass them as part of the magazine name when you add it, separated by a tilde character. To add a new magazine including the reject list, for example 1 above you would put  
-Edge ~ Pacific, Living
+If you know in advance which words you want to reject, you can pass them as part of the magazine name when you first add it on the "Magazines" page.  Separate title and reject list by a tilde character. To add a new magazine including a reject list, for example 1 above you would put  
+Edge ~ Pacific, Living  
+into the box marked "Magazine Title" on the top right of the page, and hit the "+ Magazine" button.
  
