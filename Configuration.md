@@ -196,9 +196,10 @@ If your torrent downloader monitors a directory for torrent files, tick this
 * Torrent Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
 put nzb files in here to be collected.
-* Minimum Seeders  
+
+##Minimum Seeders  
 Reject torrents if less than this number of seeders
-* Directory  
+##Directory  
 LazyLibrarian expects the downloaders to put books/magazines here
  
 #Providers
@@ -210,7 +211,7 @@ eg https://api.nzbplanet.net
 * API  
 Your personal api as supplied by the newznab provider  
 Newznab and nZEDb use different categories for ebooks and magazines. LazyLibrarian queries them for capabilities, but not all providers give enough info.
-If you get errors in the log from newznab searches saying "unknown function", please report it so we can fix it.
+If you get errors in the log from newznab searches saying "unknown function" or similar, please read the "filters" section.
 
 ##Torznab Providers
 Torznab is a method for indexing and searching torrents. See https://github.com/Jackett/Jackett
@@ -253,7 +254,7 @@ How often to check for a new LazyLibrarian version
 * Base Destination Folder  
 This is where you store your book library. May be an existing shared Calibre Library.
 * Alternate Import/Export Folder  
-Temporary directory to import new ebooks, one at a time. LazyLibrarian may delete the directory after importing.
+Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing.
 Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
 Wishlists are csv files containing author,book_title,isbn  
 * eBook Destination Folder  
@@ -290,7 +291,7 @@ author names, eg JRR Tolkien is the same as J. R. R. Tolkien  but if we set this
 get matches against the wrong books, so it's configurable. Somewhere around 80% to 90% works well for me.
 * Git Program
 Full pathname to git if not found in your system path. 
-Used to check your LazyLibrarian version is up-to-date. If you don't already have git you can download it from 
+Used to check your LazyLibrarian version is up-to-date. If you are running on Windows and don't already have git you can download it from 
 https://git-scm.com/download/win
 
 * Conversion Program  
@@ -305,7 +306,7 @@ If this is ticked, when you do a library scan it will check all the books in the
 If you keep multiple versions of the same book in your library, eg a mobi and an epub of the same book in the same folder, tick this box. LazyLibrarian will then scan faster, as it will only process one book per folder.
 * Add Authors  
 When scanning the library, if a book is found by an author who isn't already in the database, should 
-LazyLibrarian add the author and all their books to the database.
+LazyLibrarian add the author and list all their books in the database.
 * Missing Book Status  
 When you scan the library or add an author, if a book has been removed since the last scan what should we 
 set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
@@ -319,7 +320,7 @@ you do a library scan you probably don't want to set "Wanted" as it will try to 
 #Notifications
 For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
 downloaders. Notify on Download sends a message when a snatched book/magazine has been successfully
-downloaded and added to the library. Some notifiers have the ability to send a test message to check the notifications work. For notifiers that can send to multiple devices, the test message will return a list of device IDs.
+downloaded and added to the library. Some notifiers have the ability to send a test message to check the notifications work. For notifiers that can send to multiple devices, the test message will return a list of valid device IDs.
 ##Enable Twitter Notifications
 * Notify on Snatch
 * Notify on Download
