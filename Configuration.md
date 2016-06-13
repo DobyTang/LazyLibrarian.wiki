@@ -57,7 +57,7 @@ if nothing is marked "snatched" the post-process task won't run
 ###Restart Jobs
 Reschedule all currently active jobs. Needed after changing any of the job intervals
 ###Check Version
-We automatically check LazyLibrarian is up to date every time you start it, and every few days according to the Version Check Interval in your config file. This button will confirm if you are up to date, or show a list of recent commits if you are not running the current version. 
+We automatically check LazyLibrarian is up to date every time you start it, and also check every few days as set by the Version Check Interval in your config file. This button will confirm if you are up to date, or show a list of recent commits if you are not running the current version. 
 
 #Importing 
 ##Book Search API
@@ -242,15 +242,16 @@ Feel free to try other sites in this box and let us know what works.
 
 #Processing
 ##Intervals
+Setting an interval to zero will prevent the task from running 
 * NZB/Tor search  
-How often to search nzb or tor providers for wanted books/magazines
+How often to search nzb or tor providers for wanted books/magazines. Does not run if nothing is marked as "wanted".
 * RSS Search  
-How often to search rss feeds for wanted books/magazines
+How often to search rss feeds for wanted books/magazines. Does not run if nothing is marked as "wanted".
 * Post Processing  
 When items have been found and sent to the downloaders, how often should we check the download directory
 to see if they have arrived. If there are no items marked as "snatched" this job will not be run.
 * Version Check  
-How often to check for a new LazyLibrarian version
+How often to check for a new LazyLibrarian version.
 
 ##Folders
 * Base Destination Folder  
