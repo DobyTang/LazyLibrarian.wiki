@@ -287,11 +287,16 @@ Author and book details from googlebooks and goodreads are cached to reduce call
 The servers have access limits, both frequency of access and number of hits per day. Caching results means
 we should stay well under the limits. 
 If our cached entries are older than this number of days, we will reload the details from the servers.
-* Match Ratio  
+
+* Search Match Ratio  
 When comparing results from torrent and nzb searches, how accurate do we want to match the names.
 We need a bit if "wiggle room" to cater for different accents on characters, different spellings of 
 author names, eg JRR Tolkien is the same as J. R. R. Tolkien  but if we set this figure too low we will
 get matches against the wrong books, so it's configurable. Somewhere around 80% to 90% works well for me.
+
+* Download Match Ratio  
+When the downloaders grab a torrent or nzb, we don't have full control over the downloaded filename, so we need some wiggle room here too. When scanning the download directory for matches, how close should the name match.
+
 * Git Program  
 Full pathname to git if not found in your system path.   
 Used to check your LazyLibrarian version is up-to-date. If you are running on Windows and don't already have git you can download it from 
