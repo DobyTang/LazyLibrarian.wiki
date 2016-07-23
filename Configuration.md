@@ -259,7 +259,8 @@ This is where you store your book library. May be an existing shared Calibre Lib
 * Alternate Import/Export Folder  
 Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing.
 Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
-Wishlists are csv files containing author,book_title,isbn  
+Wishlists are csv files containing author and book_title, optionally isbn or bookID, other fields ignored.
+Note that the first field should contain a unique key which could be bookid or isbn, or just a simple counter.  
 * eBook Destination Folder  
 Naming style when creating new subdirectories in the book library (a.k.a. the base destination folder)
 * eBook Destination File  
