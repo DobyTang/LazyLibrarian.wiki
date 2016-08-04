@@ -273,7 +273,7 @@ downloaded versions will be deleted.
 * Calibredb import program  
 If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask Calibre to import the books and then update the LazyLibrarian database to match.
 * Calibre Auto Add  
-If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, tick this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be ticked if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. See calibredb option above.
+If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. See calibredb option above.
 
 * Magazine Destination Folder  
 Naming style for magazine folders, either inside the book library, or in a separate folder
