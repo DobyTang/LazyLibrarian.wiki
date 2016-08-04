@@ -269,12 +269,12 @@ Naming style for new books in the above folder
 If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
 _copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
 downloaded versions will be deleted. 
+
 * Calibredb import program  
-If you use calibre and lazylibrarian on the same machine and they share the same books, put the path to calibredb here. LazyLibrarian will not import the books, it will ask calibre to import the books and then update the lazylibrarian library to match.
+If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask Calibre to import the books and then update the LazyLibrarian database to match.
 * Calibre Auto Add  
-If you use calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, tick this to have downloaded books added into the calibre library. Set calibre to
-watch this directory for new books arriving. This should _not_ be ticked if your base destination folder 
-is already an existing calibre library or you will end up with two copies of each book. See calibredb option above.
+If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, tick this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be ticked if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. See calibredb option above.
+
 * Magazine Destination Folder  
 Naming style for magazine folders, either inside the book library, or in a separate folder
 * Magazine Destination File  
@@ -284,6 +284,7 @@ Leave unticked if the magazine folder is a full path to a directory.
 Tick if the magazine folder is a sub-folder inside the book library.
 Magazine sub-folder names should start with an underscore so we can identify them as containing 
 magazines rather than books,so we ignore them on a book scan.
+
 ##Miscellaneous
 * Cache Expire After  
 Author and book details from googlebooks and goodreads are cached to reduce calls to their servers.
@@ -311,18 +312,23 @@ put _None_ in here. If you have Imagemagick installed on your LazyLibrarian mach
 program that is part of imagemagick to create the covers. If your python installation includes either 
 PythonMagick or Wand we can detect and use those interfaces automatically. If your python doesn't have the interface libraries and you don't want to install them, you can put the full path to "convert" in here and we can use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
 ghostscript which imagemagick uses. In this case there is another work-around. See the "Synology Users" wiki entry.
+
 * Full Scan  
 If this is ticked, when you do a library scan it will check all the books in the library and remove the "Open" status on the database entries for any books that have been deleted since the last scan. 
+
 * One Book Per Directory  
 If you keep multiple versions of the same book in your library, eg a mobi and an epub of the same book in the same folder, tick this box. LazyLibrarian will then scan faster, as it will only process one book per folder.
+
 * Add Authors  
 When scanning the library, if a book is found by an author who isn't already in the database, should 
 LazyLibrarian add the author and list all their books in the database.
+
 * Missing Book Status  
 When you scan the library or add an author, if a book has been removed since the last scan what should we 
 set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
 "I've got it, but I've moved it since you last looked"  "Skipped" and "Ignored" can be used to filter books
 into ones you don't want (yet) and ones you never want.  
+
 * New Book Status  
 When you scan the library or add an author, what status should we set all the books to. That's all the 
 books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
