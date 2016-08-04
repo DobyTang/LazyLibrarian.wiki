@@ -269,10 +269,12 @@ Naming style for new books in the above folder
 If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
 _copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
 downloaded versions will be deleted. 
+* Calibredb import program  
+If you use calibre and lazylibrarian on the same machine and they share the same books, put the path to calibredb here. LazyLibrarian will not import the books, it will ask calibre to import the books and then update the lazylibrarian library to match.
 * Calibre Auto Add  
-If you use calibre, tick this to have downloaded books added into the calibre library. Set calibre to
+If you use calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, tick this to have downloaded books added into the calibre library. Set calibre to
 watch this directory for new books arriving. This should _not_ be ticked if your base destination folder 
-is already an existing calibre library or you will end up with two copies of each book.
+is already an existing calibre library or you will end up with two copies of each book. See calibredb option above.
 * Magazine Destination Folder  
 Naming style for magazine folders, either inside the book library, or in a separate folder
 * Magazine Destination File  
