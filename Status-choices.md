@@ -1,13 +1,13 @@
-# A quick explanation of "Status" options in the drop-down boxes for Books, Magazines, Issues
+## A quick explanation of "Status" options in the drop-down boxes for Books, Magazines, Issues
 ## Not all options are available in all pages
 ###Wanted 
-Try to find and download thsi 
+Try to find and download this 
 ###Have 
-I've already got it, but not in the library structure 
+I've already got it, but not in the library structure. Don't try to download it again 
 ###Ignored 
-Don't show this in any lists 
+Don't show this in any lists, but leave it in the database 
 ###Skipped 
-Leave it in the list, but don't try to download it 
+Show it in the lists, but don't try to download it 
 ###Remove 
 Remove it from the database 
 ###Delete  
