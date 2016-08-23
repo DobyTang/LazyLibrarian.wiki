@@ -17,4 +17,4 @@ Keep trying to find new issues
 ###Paused  
 Stop looking for new issues
 ###Reset  
-Look for old issues (earlier than latest issue) 
+Look for old issues (not just newer than latest issue) 
