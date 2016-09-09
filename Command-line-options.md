@@ -20,9 +20,9 @@ Update to latest version from GitHub
 Force webserver to listen on this port 
 
 #--datadir
-Path to the datadir used to store database, config, cache
+Path to the datadir used to store database, config, cache  
 Default is to use program directory if this is unset
 
 #--config
-Path to config.ini 
+Path to config.ini  
 Default is to use datadir
