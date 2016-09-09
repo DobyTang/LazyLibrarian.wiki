@@ -14,7 +14,7 @@ Show debug log messages
 Don't launch browser 
 
 #--update
-Update to latest version from GitHub
+Update to latest version from GitHub at start-up 
 
 #--port
 Force webserver to listen on this port 
