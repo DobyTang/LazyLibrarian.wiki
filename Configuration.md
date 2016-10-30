@@ -193,6 +193,22 @@ Login details for qBitTorrent
 * Label  
 Save books/magazines with this label
 
+##Use rTorrent
+Tick this to use rTorrent to download torrents
+* Host  
+URL of the rTorrent downloader  
+The rTorrent communication uses xmlrpc, so the rTorrent port is set in the xmlrpc config. 
+For example in /etc/apache2/apache2.conf put SCGIMount /RPC2 127.0.0.1:5000
+and in .rtorrent.rc put scgi_port = 127.0.0.1:5000
+then in lazylibrarian the rTorrent host would be localhost (or you could put 127.0.0.1)
+* Username  
+Login details for rTorrent
+* Password  
+* Label  
+Save books/magazines with this label
+* Directory  
+Save books/magazines to this directory, or leave blank to use rTorrent defaults
+
 ##Use Torrent Blackhole
 If your torrent downloader monitors a directory for torrent files, tick this
 * Torrent Blackhole Directory  
