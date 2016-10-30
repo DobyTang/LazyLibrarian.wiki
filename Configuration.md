@@ -21,7 +21,8 @@ Larger screen logs use more memory and are slower to display.
 Values larger than 2 are currently undefined and may change in later versions.
 Currently values larger than 2 mean the debug log is always on
 (it ignores the debug log button on the web interface)
-
+## Table Display Length
+How many lines to show per page in the tables. Use -1 to show all lines
 ##Proxy Details
 If you are behind a proxy, set these values as appropriate
 ###Proxy Host
@@ -254,11 +255,8 @@ Login details are currently unused, pass credentials in the url if needed
 * Password  
 
 ##Torrent Providers
-Currently only KickAssTorrents is known to work.
+Currently only the built in sites are known to work.
 Feedback on other sites (working or not) would be appreciated.
-* KAT  
-Default: kat.cr
-Feel free to try other sites in this box and let us know what works.
 
 #Processing
 ##Intervals
@@ -401,6 +399,18 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * API key
 * Priority
 * Test NMA
+
+##Enable Email Notification
+* Notify on Snatch
+* Notify on Download
+* Email From address
+* Email To address
+* SMTP Server address
+* SMTP user and password
+* SMTP port
+* Use SSL
+* Use TLS
+* Test Email
 
 #Categories
 You only need to change these settings if auto-detection fails or returns incorrect values. If you make any alterations, tick the lock button to prevent reloading values from the provider. Settings are reloaded according to the main cache expiry setting, or whenever the provider host name changes. To force a reload, edit the provider host name, save, then put the provider host name back. On next book search the values will be reloaded from the provider. Many sites do not correctly report their capabilities to us. Most newznab sites support book search but don't say so, but we try anyway. Most nzedb servers do not support book search, so we don't try on those. If you get a message in the logs saying "unknown parameter" or "incorrect parameter" or "unknown function" it's probably because that provider can't do a book search so edit this field and leave it blank. Do not blank the category numbers for books or magazines as these are also used in some general searches. There is no specific magazine search in either type of provider yet, so leave this blank for now.  
