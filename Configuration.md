@@ -144,6 +144,9 @@ If your nzb downloader monitors a directory for nzb files, tick this
 * NZB Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
 put nzb files in here to be collected.
+* Convert magnet links to torrent files
+This needs an external library "libtorrent" which is not supplied with LazyLibrarian as it is architecture specific. If you don't have the library installed, LazyLibrarian will ignore the request to convert.  
+Libtorrent is available in most linux distributions, MacOS, Windows, but is not installed by default on some NAS systems. See http://www.libtorrent.org/ for details on building libtorrent.
 
 #Torrents
 ##Use Deluge
@@ -195,7 +198,7 @@ Login details for qBitTorrent
 Save books/magazines with this label
 
 ##Use rTorrent
-Tick this to use rTorrent to download torrents
+Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. See notes in the "blackhole" section earlierin this wiki.
 * Host  
 URL of the rTorrent downloader  
 The rTorrent communication uses xmlrpc, so the rTorrent port is set in the xmlrpc config.  
