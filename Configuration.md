@@ -217,6 +217,10 @@ put nzb files in here to be collected.
 
 ##Minimum Seeders  
 Reject torrents if less than this number of seeders
+##Keep seeding
+What to do after processing the downloaded book/mag  
+If ticked, do nothing, keep seeding the files  
+If unticked, ask the downloader to delete the torrent
 ##Directory  
 LazyLibrarian expects the downloaders to put books/magazines here
  
