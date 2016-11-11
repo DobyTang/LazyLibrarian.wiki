@@ -140,19 +140,20 @@ Tell NZBGet to save the books/magazines under this category
 NZBGet download priority
   
 ##Use Synology DownloadStation
-* Host 
+If this is ticked the following options become available
+* Host  
 If lazylibrarian is running on the synology NAS, put localhost
 Otherwise put the ip address of the NAS here
 * Port  
 Synology defaults are 5000 for http, 5001 for https
-* Username
+* Username  
 Login details for the synology NAS
 * Password
-* Directory
+* Directory  
 Usually Multimedia/Download
-* Use DownloadStation for usenet
+* Use DownloadStation for usenet  
 You can choose to use DownloadStation for usenet, or torrents/magnets, or both
-* Use DownloadStation for torrents
+* Use DownloadStation for torrents  
 Use for torrents (and magnets)
   
 ##Use NZB BlackHole
@@ -330,7 +331,7 @@ The servers have access limits, both frequency of access and number of hits per 
 we should stay well under the limits. 
 If our cached entries are older than this number of days, we will reload the details from the servers.
   
-* Remove failed tasks after
+* Remove failed tasks after  
 When the postprocessor has completed processing any downloaded books, it will look for any that have not yet arrived in the download folder. If they were requested more than this number of hours ago, assume they are not going to complete. Re-mark the book as "Wanted", mark this download as "Failed", and ask the relevant downloader to delete the incomplete task. The next time the "search" tasks run, they will try to download a different copy. 
 NOTE: Removing failed tasks is not supported on versions of sabnzbd earlier than 0.8.0
   
