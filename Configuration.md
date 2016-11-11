@@ -138,7 +138,23 @@ Login details for nzbget
 Tell NZBGet to save the books/magazines under this category
 * Priority  
 NZBGet download priority
- 
+  
+##Use Synology DownloadStation
+* Host 
+If lazylibrarian is running on the synology NAS, put localhost
+Otherwise put the ip address of the NAS here
+* Port  
+Synology defaults are 5000 for http, 5001 for https
+* Username
+Login details for the synology NAS
+* Password
+* Directory
+Usually Multimedia/Download
+* Use DownloadStation for usenet
+You can choose to use DownloadStation for usenet, or torrents/magnets, or both
+* Use DownloadStation for torrents
+Use for torrents (and magnets)
+  
 ##Use NZB BlackHole
 If your nzb downloader monitors a directory for nzb files, tick this 
 * NZB Blackhole Directory  
@@ -198,7 +214,7 @@ Login details for qBitTorrent
 Save books/magazines with this label
 
 ##Use rTorrent
-Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. See notes in the "blackhole" section earlierin this wiki.
+Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. See notes in the "blackhole" section earlier in this wiki.
 * Host  
 URL of the rTorrent downloader  
 The rTorrent communication uses xmlrpc, so the rTorrent port is set in the xmlrpc config.  
@@ -260,6 +276,7 @@ Login details are currently unused, pass credentials in the url if needed
 ##Torrent Providers
 Currently only the built in sites are known to work.
 Feedback on other sites (working or not) would be appreciated.
+New sites _may_ be added on request
 
 #Processing
 ##Intervals
@@ -312,7 +329,11 @@ Author and book details from googlebooks and goodreads are cached to reduce call
 The servers have access limits, both frequency of access and number of hits per day. Caching results means
 we should stay well under the limits. 
 If our cached entries are older than this number of days, we will reload the details from the servers.
-
+  
+* Remove failed tasks after
+When the postprocessor has completed processing any downloaded books, it will look for any that have not yet arrived in the download folder. If they were requested more than this number of hours ago, assume they are not going to complete. Re-mark the book as "Wanted", mark this download as "Failed", and ask the relevant downloader to delete the incomplete task. The next time the "search" tasks run, they will try to download a different copy. 
+NOTE: Removing failed tasks is not supported on versions of sabnzbd earlier than 0.8.0
+  
 * Search Match Ratio  
 When comparing results from torrent and nzb searches, how accurate do we want to match the names.
 We need a bit if "wiggle room" to cater for different accents on characters, different spellings of 
