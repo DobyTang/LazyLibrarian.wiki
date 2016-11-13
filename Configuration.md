@@ -219,8 +219,10 @@ Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work wel
 * Host  
 URL of the rTorrent downloader  
 The rTorrent communication uses xmlrpc, so the rTorrent port is set in the xmlrpc config.  
-For example Apache 2.2, in /etc/apache2/apache2.conf put SCGIMount /RPC2 127.0.0.1:5000 
-Apache 2.4, in /etc/apache2/apache2.conf put ProxyPass /RPC2 scgi://127.0.0.1:5000 
+For example Apache 2.2, in /etc/apache2/apache2.conf put  
+SCGIMount /RPC2 127.0.0.1:5000  
+Apache 2.4, in /etc/apache2/apache2.conf put  
+ProxyPass /RPC2 scgi://127.0.0.1:5000  
 and for both in .rtorrent.rc put scgi_port = 127.0.0.1:5000  
 then in lazylibrarian the rTorrent host would be localhost (or you could put 127.0.0.1)  
 See https://github.com/rakshasa/rtorrent/wiki/RPC-Setup-XMLRPC for further details  
