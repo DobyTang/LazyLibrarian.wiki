@@ -14,10 +14,11 @@ For example using Apache 2.x, in /etc/apache2/apache2.conf put
 SCGIMount /RPC2 127.0.0.1:5000  
 and in .rtorrent.rc put scgi_port = 127.0.0.1:5000  
 then in lazylibrarian the rTorrent host should be set to localhost (or you could put 127.0.0.1) to use the default location of /RPC2. To use anything else you need to pass this to LazyLibrarian in the hostname.  
-If you use SCGIMount /rtorrent 127.0.0.1:5000  you would need to tell lazylibrarian to use localhost/rtorrent
+If you use SCGIMount /rtorrent 127.0.0.1:5000  you would need to tell lazylibrarian to use localhost/rtorrent  
 Don't forget to restart apache2 after any config changes.
 
-See https://github.com/rakshasa/rtorrent/wiki/RPC-Setup-XMLRPC if you use lighttpd or nginx  
+For more details or if you use lighttpd or nginx, see  
+https://github.com/rakshasa/rtorrent/wiki/RPC-Setup-XMLRPC  
 NOTE: The above web page says to use ProxyPass /RPC2 scgi://127.0.0.1:5000 for Apache 2.4 but I couldn't get this to work on Ubuntu 16:10 with Apache 2.4,  SCGIMount /RPC2 127.0.0.1:5000 works fine.
 
 # Testing the connection
