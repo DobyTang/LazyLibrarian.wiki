@@ -41,8 +41,10 @@ Once the above settings are working, you can add basic auth (user/password) by c
 
 Change "/RPC2" if you are not using the default.  
 Use htpasswd to create a password file, giving it a user name and a password (which you have to enter twice).
-The password file can be called anything, and placed anywhere you like. To create the password file in the example above I used htpasswd -c /etc/apache2/passwords-enabled/rtorrentscgi user_name  
+The password file can be called anything, and placed anywhere you like. To create the password file in the example above I used  
+htpasswd -c /etc/apache2/passwords-enabled/rtorrentscgi user_name  
 
-To test this, use xmlrpc  -u user_name -p user_passwd localhost system.client_version  
+To test this, use  
+xmlrpc  -u user_name -p user_passwd localhost system.client_version  
 Once this is working, put the username and password into the lazylibrarian config file, save the config, and try the "test" button.
 
