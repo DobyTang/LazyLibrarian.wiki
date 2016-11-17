@@ -218,12 +218,7 @@ Save books/magazines with this label
 Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. See notes in the "blackhole" section earlier in this wiki.
 * Host  
 URL of the rTorrent downloader  
-The rTorrent communication uses xmlrpc, so the rTorrent port is set in the xmlrpc config.  
-For example Apache 2.2, in /etc/apache2/apache2.conf put  
-SCGIMount /RPC2 127.0.0.1:5000  
-and in .rtorrent.rc put scgi_port = 127.0.0.1:5000  
-then in lazylibrarian the rTorrent host would be localhost (or you could put 127.0.0.1)  
-See https://github.com/rakshasa/rtorrent/wiki/RPC-Setup-XMLRPC for further details  
+See separate page in this wiki for further details  
 * Username  
 Login details for rTorrent
 * Password  
