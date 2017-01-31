@@ -4,8 +4,8 @@ cbr is a little more difficult. These are rar archives, so we need an unrar libr
 
 You can download UnRAR library sources (and/or binaries) from:
 http://www.rarlab.com/rar_add.htm
-and compile (you may need to rename the makefile that you want to use according to your OS) and install it from there: Note that for lazylibrarian we need the library sources, not the binary.
-$ make lib
-$ make install-lib
+and compile (you may need to rename the makefile that you want to use according to your OS) and install it from there: Note that for lazylibrarian we need the library sources, not the binary.  
+$ make lib  
+$ sudo make install-lib  
 
 For Windows you can also download the already compiled library (http://www.rarlab.com/rar/UnRARDLL.exe).
