@@ -97,11 +97,13 @@ a language using the book ISBN (if we know it) which reduces the unknown ones. W
 for this. www.librarything.com
 
 ###Languages for Month Names
-Comma separated list of language codes. Default: blank
-Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"
+Comma separated list of language codes. Default: blank  
+Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"  
 We use this month name to decide how old the magazine is, and so whether to download it.
 English month names are built in. If you want to include French magazines, add fr_FR.utf8
 The language name, eg "fr_FR.utf8" needs to exactly match the ones listed in your system locale (try locale -a to get a list of the languages installed on your machine) 
+   
+Alternatively you can supply a pre-built list of monthnames. Useful if you want magazine monthnames in a locale not available on the machine running lazylibrarian (eg docker containers).  Rename the supplied example.monthnames.json to monthnames.json and edit as required, the example file is English and Spanish.
 
 #Downloaders
 All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
