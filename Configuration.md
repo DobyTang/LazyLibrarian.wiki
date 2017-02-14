@@ -322,9 +322,11 @@ If you use Calibre and LazyLibrarian on the same machine and they share the same
 If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. See calibredb option above.
 
 * Magazine Destination Folder  
-Naming style for magazine folders, either inside the book library, or in a separate folder
+Naming style for magazine folders, either inside the book library, or in a separate folder 
+ 
 * Magazine Destination File  
-Naming style for new magazine issues in the above folder
+Naming style for new magazine issues in the above folder  
+  
 * Magazines Inside Book Folder  
 Leave unticked if the magazine folder is a full path to a directory.
 Tick if the magazine folder is a sub-folder inside the book library.
