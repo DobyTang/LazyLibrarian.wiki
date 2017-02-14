@@ -311,6 +311,9 @@ If ticked, books found by the downloaders or placed in the Alternate Import Fold
 _copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
 downloaded versions will be deleted. 
 
+* Only import one book format  
+If ticked, and an nzb or torrent contains multiple formats of a book, only import one format. LazyLibrarian will import the first matching format from the ebook format list. If unticked, import all formats found in the list. 
+
 * Calibredb import program  
 If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask Calibre to import the books and then update the LazyLibrarian database to match.
 * Calibre Auto Add  
