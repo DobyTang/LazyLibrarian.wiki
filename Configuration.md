@@ -310,9 +310,11 @@ Naming style for new books in the above folder
 If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
 _copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
 downloaded versions will be deleted. 
-
 * Only import one book format  
-If ticked, and an nzb or torrent contains multiple formats of a book, only import one format. LazyLibrarian will import the first matching format from the ebook format list. If unticked, import all formats found in the list. 
+If ticked, and an nzb or torrent contains multiple formats of a book, only import one format. LazyLibrarian will import the first matching format from the ebook format list. If unticked, import all formats found in the list.
+eg if a download contains the same book as mobi,epub,azw3  and your ebook format list is  epub,mobi  
+with the option ticked you will import epub (first match in the ebook format list)  
+with the option unticked you will import mobi,epub but not azw3 as that's not in the ebook format list
 
 * Calibredb import program  
 If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask Calibre to import the books and then update the LazyLibrarian database to match.
