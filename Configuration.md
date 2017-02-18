@@ -298,7 +298,7 @@ How often to check for a new LazyLibrarian version.
 * Base Destination Folder  
 This is where you store your book library. May be an existing shared Calibre Library.
 * Alternate Import/Export Folder  
-Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing.
+Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing. Books in this directory should contain embedded metadata, or the directory should contain an .opf file with the same name as the book. Lazylibrarian will try to import the book (and if necessary the author) into the library using the author and title in the metadata. As a last resort LazyLibrarian will try to work out the author and title from the filename by matching it to the naming style in "eBookDestination File", see below.  
 Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
 Wishlists are csv files containing author and book_title, optionally isbn or bookID, other fields ignored.
 Note that the first field should contain a unique key which could be bookid or isbn, or just a simple counter.  
