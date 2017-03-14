@@ -1,4 +1,4 @@
-#rTorrent limitations
+# rTorrent limitations  
 rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. 
 The external library "libtorrent" is not supplied with LazyLibrarian as it is architecture specific. If you don't have the library installed, LazyLibrarian will not be able to convert.  
   
