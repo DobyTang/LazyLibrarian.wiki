@@ -1,22 +1,22 @@
-#Interface
-##Server Details
-###Hostname
+# Interface
+## Server Details
+### Hostname
 Address of the machine LazyLibrarian is running on. Default 0.0.0.0  
 You probably don't need to change this.
-###Port
+### Port
 Port to point your browser at for the web interface. Default 5299
 eg localhost:5299
-###Web Root
+### Web Root
 
-###Log Dir
+### Log Dir
 Where to store log files. We create a rolling log of 10 files, each around 200K
 The number of log files and maximum size are configurable in the config.ini file
 but not on the web interface.
 Older log entries are deleted as necessary to stay in these limits.
-###Log Limit
+### Log Limit
 This is how many lines of log to keep in memory for the on-screen display.
 Larger screen logs use more memory and are slower to display.
-###Log Level
+### Log Level
 0=Quiet, 1=Normal, 2=Debug
 Values larger than 2 are currently undefined and may change in later versions.
 Currently values larger than 2 mean the debug log is always on
@@ -25,60 +25,60 @@ Currently values larger than 2 mean the debug log is always on
 How many lines to show per page in the tables. Use -1 to show all lines
 ##Proxy Details
 If you are behind a proxy, set these values as appropriate
-###Proxy Host
-###Proxy Type
+### Proxy Host
+### Proxy Type
 
-##Access Control
+## Access Control
 User name and password for logging into the web interface
-###User Name
-###Password
+###  User Name
+### Password
 
-##Startup
-###Launch Browser
+## Startup
+### Launch Browser
 If ticked, launch a browser (or a new tab in a running browser) when LazyLibrarian starts up.
 Leave unticked if running LazyLibrarian on a headless server or if you don't want to log in at startup.
-###Enable API
+### Enable API
 If ticked, allow api access to LazyLibrarian, see wiki api page for details.  
 Current api is displayed, or you can generate a new api key or edit the generated one.
 
-##Appearance
-###Interface
+## Appearance
+### Interface
 Currently LazyLibrarian ships with it's old default interface and a much more modern interface called "bookstrap" from https://github.com/warlord0/lazylibrarian.bookstrap.git
 which is a work in progress, and works much better with smaller screens than the default. 
 It has many different themes available, the bookstrap theme selector is not visible in the default theme.
-###Theme
+### Theme
 Choose the active theme here. Default or Bookstrap
 ## Buttons
-###Show Jobs
+### Show Jobs
 Display a pop-up listing currently active LazyLibrarian tasks and their next runtimes
 Also gives info on cache usage and a count of wanted/snatched items.
 Jobs that are not relevant are not run and will not be listed here.
 eg if nothing is marked "wanted" the search tasks won't be run
 if nothing is marked "snatched" the post-process task won't run
-###Restart Jobs
+### Restart Jobs
 Reschedule all currently active jobs. Needed after changing any of the job intervals
-###Check Version
+### Check Version
 We automatically check LazyLibrarian is up to date every time you start it, and also check every few days as set by the Version Check Interval in your config file. This button will confirm if you are up to date, or show a list of recent commits if you are not running the current version. 
 
-#Importing 
-##Book Search API
+# Importing 
+## Book Search API
 Currently only supports GoodReads and GoogleBooks
-###GoodReads API
+### GoodReads API
 Access key for GoodReads
-###GoogleBooks API
+### GoogleBooks API
 If you have an access key for GoogleBooks, enter it here.
 GoogleBooks has a different range of books to GoodReads for some authors.
 Try both and see which suits your library best.
  
-##File Formats
-###eBooks
+## File Formats
+### eBooks
 Comma separated list of file extensions for eBooks. Default epub, mobi, pdf
-###Magazines
+### Magazines
 Comma separated list of file extensions for Magazines. Default pdf  
 Most magazines seem to be pdf
 
-##Language
-###Import Languages
+## Language
+### Import Languages
 Comma separated country shortcodes for languages of books to add to the library:
 GoodReads e.g: eng, en-US, spa, ita
 GoogleBooks e.g: en, es, it
@@ -96,7 +96,7 @@ Hopefully this will improve over time. LazyLibrarian tries to match as many as p
 a language using the book ISBN (if we know it) which reduces the unknown ones. We use LibraryThing
 for this. www.librarything.com
 
-###Languages for Month Names
+### Languages for Month Names
 Comma separated list of language codes. Default: blank  
 Magazine Issues usually have a month in the title, eg "PC Gamer July 2014"  
 We use this month name to decide how old the magazine is, and so whether to download it.
@@ -108,10 +108,10 @@ Alternatively you can supply a pre-built list of monthnames. Useful if you want 
   
 Note that each language is listed twice, once with full month name and again with the "short" name, and all month names are lower-case and un-accented 
 
-#Downloaders
+# Downloaders
 All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
-#Usenet
-##Use SABnzbd+
+# Usenet
+## Use SABnzbd+
 If this is ticked the following options become available
 * Host  
 If your sabnzbd is running on the same machine as lazylibrarian, put localhost  
@@ -129,7 +129,7 @@ Leave blank if sabnzbd is just at host:port
 * Retention Max Age  
 Ignore nzb results older than this
 
-##Use NZBGet
+## Use NZBGet
 If this is ticked the following options become available
 * Host  
 If nzbget is running on the same machine as lazylibrarian, put localhost  
@@ -144,7 +144,7 @@ Tell NZBGet to save the books/magazines under this category
 * Priority  
 NZBGet download priority
   
-##Use Synology DownloadStation
+## Use Synology DownloadStation
 If this is ticked the following options become available
 * Host  
 If lazylibrarian is running on the synology NAS, put localhost  
@@ -161,7 +161,7 @@ You can choose to use DownloadStation for usenet, or torrents/magnets, or both
 * Use DownloadStation for torrents  
 Use for torrents (and magnets)
   
-##Use NZB BlackHole
+## Use NZB BlackHole
 If your nzb downloader monitors a directory for nzb files, tick this 
 * NZB Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
@@ -170,8 +170,8 @@ put nzb files in here to be collected.
 This needs an external library "libtorrent" which is not supplied with LazyLibrarian as it is architecture specific. If you don't have the library installed, LazyLibrarian will ignore the request to convert.  
 Libtorrent is available in most linux distributions, MacOS, Windows, but is not installed by default on some NAS systems. See http://www.libtorrent.org/ for details on building libtorrent.
 
-#Torrents
-##Use Deluge
+# Torrents
+## Use Deluge
 Tick this if you use deluge to download torrents.  There are two methods of talking to deluge,  via the daemon,  or via the webui. If you provide a username and password LazyLibrarian will use the daemon, if you just provide a password and leave username blank then LazyLibrarian will use the webui.  
 * Host  
 If deluge is on the same machine as lazylibrarian, put localhost  
@@ -183,7 +183,7 @@ Only used for deluge daemon
 * Password  
 Needed for both daemon and webui
 
-##Use Transmission
+## Use Transmission
 Tick this to use Transmission to download torrents
 * Host  
 Address of the transmission daemon.  
@@ -195,7 +195,7 @@ Port transmission is listening on
 Login details for transmission
 * Password
 
-##Use uTorrent
+## Use uTorrent
 Tick this to use uTorrent to download torrents
 * Host  
 URL of the uTorrent downloader  
@@ -207,7 +207,7 @@ Login details for uTorrent
 * Label  
 Save books/magazines with this label
 
-##Use qBitTorrent
+## Use qBitTorrent
 Tick this to use qBitTorrent to download torrents
 * Host  
 URL of the qBitTorrent downloader  
@@ -219,7 +219,7 @@ Login details for qBitTorrent
 * Label  
 Save books/magazines with this label
 
-##Use rTorrent
+## Use rTorrent
 Tick this to use rTorrent to download torrents. NOTE: rTorrent does not work well with magnet links, so we try to convert them to torrent files using libtorrent. See notes in the "blackhole" section earlier in this wiki.
 * Host  
 URL of the rTorrent downloader  
@@ -232,23 +232,23 @@ Save books/magazines with this label
 * Directory  
 Save books/magazines to this directory, or leave blank to use rTorrent defaults
 
-##Use Torrent Blackhole
+## Use Torrent Blackhole
 If your torrent downloader monitors a directory for torrent files, tick this
 * Torrent Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
 put nzb files in here to be collected.
 
-##Minimum Seeders  
+## Minimum Seeders  
 Reject torrents if less than this number of seeders
-##Keep seeding
+## Keep seeding
 What to do after processing the downloaded book/mag  
 If ticked, do nothing, keep seeding the files  
 If unticked, ask the downloader to delete the torrent
-##Directory  
+## Directory  
 LazyLibrarian expects the downloaders to put books/magazines here
  
-#Providers
-##Newznab Providers
+# Providers
+## Newznab Providers
 For each newznab provider, enter the following details. When you fill a provider slot
 and save it, a new empty slot appears for another entry.
 * URL  
@@ -258,14 +258,14 @@ Your personal api as supplied by the newznab provider
 Newznab and nZEDb use different categories for ebooks and magazines. LazyLibrarian queries them for capabilities, but not all providers give enough info.
 If you get errors in the log from newznab searches saying "unknown function" or similar, please read the "filters" section.
 
-##Torznab Providers
+## Torznab Providers
 Torznab is a method for indexing and searching torrents. See https://github.com/Jackett/Jackett
 * URL  
 URL of the torznab/jackett indexer
 * API  
 Your api key for the torznab/jackett indexer
 
-##RSS Providers
+## RSS Providers
 Only plain rss feeds or rss feeds with embedded credentials are known to work, eg  
 http://kat.cr/books/?rss=1  
 https://www.usenet-crawler.com/rss?t=7020&dl=1&i=xxxxxx&r=xxxxxxxxxxxxxxxxxxxxxxxx  
@@ -276,13 +276,13 @@ URL of feed, or feed with embedded credentials
 Login details are currently unused, pass credentials in the url if needed
 * Password  
 
-##Torrent Providers
+## Torrent Providers
 Currently only the built in sites are known to work.
 Feedback on other sites (working or not) would be appreciated.
 New sites _may_ be added on request
 
-#Processing
-##Intervals
+# Processing
+## Intervals
 Setting an interval to zero will prevent the task from running 
 * NZB/Tor search  
 How often to search nzb or tor providers for wanted books/magazines. Does not run if nothing is marked as "wanted".
@@ -294,7 +294,7 @@ to see if they have arrived. If there are no items marked as "snatched" this job
 * Version Check  
 How often to check for a new LazyLibrarian version.
 
-##Folders
+## Folders
 * Base Destination Folder  
 This is where you store your book library. May be an existing shared Calibre Library.
 * Alternate Import/Export Folder  
@@ -333,7 +333,7 @@ Tick if the magazine folder is a sub-folder inside the book library.
 Magazine sub-folder names should start with an underscore so we can identify them as containing 
 magazines rather than books,so we ignore them on a book scan.
 
-##Miscellaneous
+## Miscellaneous
 * Cache Expire After  
 Author and book details from googlebooks and goodreads are cached to reduce calls to their servers.
 The servers have access limits, both frequency of access and number of hits per day. Caching results means
@@ -386,7 +386,7 @@ When you scan the library or add an author, what status should we set all the bo
 books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
 you do a library scan you probably don't want to set "Wanted" as it will try to download every book by every author (except the books you've already got in your library). You might want to put "Wanted" on subsequent scans to auto-grab new books, or on adding a single new author to grab all their books. 
 
-#Notifications
+# Notifications
 For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
 downloaders. Notify on Download sends a message when a snatched book/magazine has been successfully
 downloaded and added to the library. Some notifiers have the ability to send a test message to check the notifications work. For notifiers that can send to multiple devices, the test message will return a list of valid device IDs.
@@ -398,19 +398,19 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * Verify Key
 * Test Twitter
 
-##Enable Boxcar Notifications
+## Enable Boxcar Notifications
 * Notify on Snatch
 * Notify on Download
 * Boxcar Token
 
-##Enable Pushbullet Notifications
+## Enable Pushbullet Notifications
 * Notify on Snatch
 * Notify on Download
 * Pushbullet API
 * Device ID
 * Test Pushbullet
 
-##Enable Pushover Notifications
+## Enable Pushover Notifications
 * Notify on Snatch
 * Notify on Download
 * Pushover API
@@ -419,7 +419,7 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * Priority
 * Test Pushover
 
-##Enable AndroidPN
+## Enable AndroidPN
 * Notify on Snatch
 * Notify on Download
 * Broadcast
@@ -427,14 +427,14 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * Username
 * Test AndroidPN
 
-##Enable NotifyMyAndroid
+## Enable NotifyMyAndroid
 * Notify on Snatch
 * Notify on Download
 * API key
 * Priority
 * Test NMA
 
-##Enable Email Notification
+## Enable Email Notification
 * Notify on Snatch
 * Notify on Download
 * Email From address
@@ -446,9 +446,9 @@ downloaded and added to the library. Some notifiers have the ability to send a t
 * Use TLS
 * Test Email
 
-#Categories
+# Categories
 You only need to change these settings if auto-detection fails or returns incorrect values. If you make any alterations, tick the lock button to prevent reloading values from the provider. Settings are reloaded according to the main cache expiry setting, or whenever the provider host name changes. To force a reload, edit the provider host name, save, then put the provider host name back. On next book search the values will be reloaded from the provider. Many sites do not correctly report their capabilities to us. Most newznab sites support book search but don't say so, but we try anyway. Most nzedb servers do not support book search, so we don't try on those. If you get a message in the logs saying "unknown parameter" or "incorrect parameter" or "unknown function" it's probably because that provider can't do a book search so edit this field and leave it blank. Do not blank the category numbers for books or magazines as these are also used in some general searches. There is no specific magazine search in either type of provider yet, so leave this blank for now.  
-##For each provider
+## For each provider
 * Tick box to lock settings - prevents reloading on cache expiry time
 * General search  - normally just "search"
 * Extended search - normally "1"
@@ -457,13 +457,13 @@ You only need to change these settings if auto-detection fails or returns incorr
 * Book categories - varies from provider to provider, 7000 range for newznab, 8000 range for nzedb
 * Magazine categories - varies, usually a sub-category of books
 
-#Filters
-##Book Reject List
+# Filters
+## Book Reject List
 Comma separated list of words to reject:
 Search results with any of these words in the title will be ignored
 Default: audiobook, mp3
 When the downloaders return a list of results, you can filter out ones you don't want using this list. Works by looking for rejected words in the titles returned by the downloaders. Will not reject words that are in the title you asked for, or in the authors name. 
-##Magazine Reject Lists
+## Magazine Reject Lists
 Each magazine has it's own reject list. Useful where magazine titles are subsets of another title, or where there are international variants of a magazine. Default is blank as most magazines don't need any filtering, just the name.   
 Example 1:  
 You want to download "Edge" The downloaders return...  
