@@ -1,28 +1,28 @@
-# -d --daemon
+## -d --daemon
 Run the server as a daemon -  not available on windows 
 
-# -q --quiet
+## -q --quiet
 Don't log to console
 
-# -p --pidfile
+## -p --pidfile
 Store the process id in this file
 
-# --debug
+## --debug
 Show debug log messages
 
-# --nolaunch
+## --nolaunch
 Don't launch browser 
 
-# --update
+## --update
 Update to latest version from GitHub at start-up (only git installations) 
 
-# --port
+## --port
 Force webserver to listen on this port 
 
-# --datadir
+## --datadir
 Path to the datadir used to store database, config, cache  
 Default is to use program directory if this is unset
 
-# --config
+## --config
 Path to config.ini  
 Default is to use datadir
