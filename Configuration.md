@@ -7,6 +7,8 @@ You probably don't need to change this.
 Port to point your browser at for the web interface. Default 5299
 eg localhost:5299
 ### Web Root
+Prefix for web. usually used with a proxy frontend
+eg /lazylib so you would hit ip:port/lazylib
 
 ### Log Dir
 Where to store log files. We create a rolling log of 10 files, each around 200K
@@ -21,9 +23,10 @@ Larger screen logs use more memory and are slower to display.
 Values larger than 2 are currently undefined and may change in later versions.
 Currently values larger than 2 mean the debug log is always on
 (it ignores the debug log button on the web interface)
-## Table Display Length
+### Table Display Length
 How many lines to show per page in the tables. Use -1 to show all lines
-##Proxy Details
+
+## Proxy Details
 If you are behind a proxy, set these values as appropriate
 ### Proxy Host
 ### Proxy Type
@@ -166,9 +169,6 @@ If your nzb downloader monitors a directory for nzb files, tick this
 * NZB Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
 put nzb files in here to be collected.
-* Convert magnet links to torrent files
-This needs an external library "libtorrent" which is not supplied with LazyLibrarian as it is architecture specific. If you don't have the library installed, LazyLibrarian will ignore the request to convert.  
-Libtorrent is available in most linux distributions, MacOS, Windows, but is not installed by default on some NAS systems. See http://www.libtorrent.org/ for details on building libtorrent.
 
 # Torrents
 ## Use Deluge
@@ -236,7 +236,10 @@ Save books/magazines to this directory, or leave blank to use rTorrent defaults
 If your torrent downloader monitors a directory for torrent files, tick this
 * Torrent Blackhole Directory  
 This is the directory your downloader should look in, LazyLibrarian will
-put nzb files in here to be collected.
+put torrent files in here to be collected.
+* Convert magnet links to torrent files
+This needs an external library "libtorrent" which is not supplied with LazyLibrarian as it is architecture specific. If you don't have the library installed, LazyLibrarian will ignore the request to convert.  
+Libtorrent is available in most linux distributions, MacOS, Windows, but is not installed by default on some NAS systems. See http://www.libtorrent.org/ for details on building libtorrent.
 
 ## Minimum Seeders  
 Reject torrents if less than this number of seeders
