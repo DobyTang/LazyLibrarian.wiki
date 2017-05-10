@@ -2,12 +2,6 @@ Welcome to the LazyLibrarian wiki!
 
 ## News and Updates:
 
-January 2016:  
-First release version. Available as git, source, rpm, deb, aur and Docker containers
+See the "Releases" page https://github.com/DobyTang/LazyLibrarian/releases for latest info on changes, bug fixes etc.
 
-
-## Changelog
-January 2016:  
-Author edit page: You can manually change the author image, author name, born date, died date.   
-Support for extracting magazine covers from cbr / cbz / epub  
-
+There is now a reddit at https://www.reddit.com/r/LazyLibrarian/
