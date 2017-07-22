@@ -17,4 +17,4 @@ To the right there may be one or two select boxes <img src="http://i.imgur.com/1
 
 **[Library]** switches between displaying the authors eBooks and AudioBooks and **[Language]** selects books tagged in different languages. Note that for AudioBooks this is goodreads/googlebooks idea of language, not the actual language of any audio files.
 
-In the author details above the table, there is an **[Edit]** button alongside the author name. This takes you to a page where you can edit some of the author details, and upload a new author image.
+In the author details above the table, there is a photo, the author name and an **[Edit]** button. Clicking the author name takes you to their page on GoodReads. Clicking **[Edit]** takes you to a page where you can edit some of the author details, and upload a new author image.
