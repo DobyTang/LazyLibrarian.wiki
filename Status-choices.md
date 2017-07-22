@@ -1,4 +1,4 @@
-## A quick explanation of "Status" options in the drop-down boxes for Books, Magazines, Issues
+## A quick explanation of "Status" options in the drop-down boxes for Books, Magazines, Issues, Authors
 ## Not all options are available in all pages
 ### Wanted 
 Try to find and download this 
@@ -13,8 +13,8 @@ Remove it from the database
 ### Delete  
 Remove from database, and delete from disc
 ### Active  
-Keep trying to find new issues to add to the database
+Keep trying to find new issues of this magazine, or new books by this author
 ### Paused  
-Stop looking for new issues
+Stop looking for new issues of this magazine, or new books by this author
 ### Reset  
 Look for old issues (not just newer than latest issue) 
