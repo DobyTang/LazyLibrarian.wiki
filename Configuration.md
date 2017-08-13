@@ -320,9 +320,11 @@ with the option ticked you will import epub (first match in the ebook format lis
 with the option unticked you will import mobi,epub but not azw3 as that's not in the ebook format list
 
 * Calibredb import program  
-If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask Calibre to import the books and then update the LazyLibrarian database to match.
+If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask calibredb to import the books and then update the LazyLibrarian database to match.
+The default is to give calibredb the location of the book library, however since calibre v3.x calibredb can only access the book library if there is no running calibre, and no running calibre content server. 
+The alternative method is to talk to calibre (or the content server) and ask them to add/remove/update books for us. To do this, your content server needs to be started with --enable-auth, or in calibre enable user/passwords in Preferences->Sharing over the net. You will need to set up an account in calibre creating a user and password with write access and put these values in lazylibrarian config.
 * Calibre Auto Add  
-If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. See calibredb option above.
+If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. In this case use the calibredb option above.
 
 * Magazine Destination Folder  
 Naming style for magazine folders, either inside the book library, or in a separate folder 
@@ -363,10 +365,7 @@ https://git-scm.com/download/win
 
 * Conversion Program  
 When we download a magazine, we can create a cover image from the first page. If you don't want covers,
-put _None_ in here. If you have Imagemagick installed on your LazyLibrarian machine we can use the convert
-program that is part of imagemagick to create the covers. If your python installation includes either 
-PythonMagick or Wand we can detect and use those interfaces automatically. If your python doesn't have the interface libraries and you don't want to install them, you can put the full path to "convert" in here and we can use it that way. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or
-ghostscript which imagemagick uses. In this case there is another work-around. See the "Synology Users" wiki entry.
+put _None_ in here. LazyLibrarian will try to use ghostscript for cover creation if it is installed in your system "path", or if a local copy is found in the lazylibrarian folder. If you have Imagemagick installed on your LazyLibrarian machine and your python installation includes either PythonMagick or Wand we can detect and use those interfaces automatically. Some (all?) Synology NAS units have incomplete or old installations of imagemagick and/or ghostscript which imagemagick uses. In this case there is another work-around. See the "Synology Users" wiki entry.
 
 * Full Scan  
 If this is ticked, when you do a library scan it will check all the books in the library and remove the "Open" status on the database entries for any books that have been deleted since the last scan. 
