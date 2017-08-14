@@ -321,9 +321,16 @@ with the option unticked you will import mobi,epub but not azw3 as that's not in
 
 * Calibredb import program  
 If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask calibredb to import the books and then update the LazyLibrarian database to match.
-The default is to give calibredb the location of the book library, however since calibre v3.x calibredb can only access the book library if there is no running calibre, and no running calibre content server. 
-The alternative method is to talk to calibre (or the content server) and ask them to add/remove/update books for us. To do this, your content server needs to be started with --enable-auth, or in calibre enable user/passwords in Preferences->Sharing over the net. You will need to set up an account in calibre creating a user and password with write access and put these values in lazylibrarian config.
+The default method is to give calibredb the location of the book library, however since calibre v3.x calibredb can only access the book library if there is no running calibre, and no running calibre content server. 
+
+The new v3.x method is to talk to calibre (or the content server) and ask them to add/remove/update books for us. 
+
+If calibre-server is started with --enable-local-write  and --listen-on=:: or --listen-on=0.0.0.0 it can be accessed via http://localhost:9000 and http://192.168.0.10:9000 as well as any other IP addresses configured on that machine. That way and for Lazylibrarian purposes, localhost can be accessed without authentication.
+
+If calibre-server is started with a network only address (non loopback/localhost), eg --listen-on=192.168.0.10 then authentication is needed to make changes. The content server needs to be started with --enable-auth or in calibre enable user/passwords in Preferences->Sharing over the net and also set up an account in calibre creating a user and password with write access and put the user/password in lazylibrarian config.
+
 The calibre content server address should look like http://hostname:port/#library (the #library part is optional and will use the default library if not included)
+
 * Calibre Auto Add  
 If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. In this case use the calibredb option above.
 
