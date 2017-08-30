@@ -17,3 +17,5 @@ Go to services (Start -> Run -> services.msc) change lazylibrarian to automatic.
 Profit:
 
 ![lazylibrarian_service2](https://user-images.githubusercontent.com/8906637/29867992-2ece71c0-8d32-11e7-8366-ecd477a5c389.PNG)
+
+(Thanks to https://github.com/seanvree for the instructions)
