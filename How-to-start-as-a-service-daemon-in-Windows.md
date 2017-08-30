@@ -1,5 +1,8 @@
 download https://nssm.cc/download
 
+After you download NSSM, right click on NSSM.exe -> Properties -> UNBLOCK. 
+NOTE:  SOME A/V software thinks NSSM.exe is a virus.  ENSURE to add NSSM.exe to your exclusion list. 
+
 Put nssm.exe in c:\windows\system32
 
 Go to command prompt type:  
