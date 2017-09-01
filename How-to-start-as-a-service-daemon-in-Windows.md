@@ -1,21 +1,24 @@
-download https://nssm.cc/download
+1. download https://nssm.cc/download
 
-After you download NSSM, right click on NSSM.exe -> Properties -> UNBLOCK. 
-NOTE:  SOME A/V software thinks NSSM.exe is a virus.  ENSURE to add NSSM.exe to your exclusion list. 
+2. After you download NSSM, right click on NSSM.exe -> Properties -> UNBLOCK. 
 
-Put nssm.exe in c:\windows\system32
+_NOTE_:  SOME A/V software will flag NSSM.exe is a virus.  ENSURE to add NSSM.exe to your exclusion list. 
 
-Go to command prompt type:  
+3.  Put nssm.exe in c:\windows\system32 (or put NSSM in a root folder (ex: c:\nssm\nssm.exe) and add that to your PATH)
+
+4.  Start a command prompt (elevated/admin privileges)
+
+type:  
 
 ```
 nssm install lazylibrarian
 ```
 
-change the following settings:
+5.  change the following settings:
 
 ![lazylibrarian_service](https://user-images.githubusercontent.com/8906637/29867867-c5e4e1f8-8d31-11e7-9784-4a3f9845ae4a.PNG)
 
-Go to services (Start -> Run -> services.msc) change lazylibrarian to automatic. 
+6.  Go to services (Start -> Run -> services.msc) change lazylibrarian to automatic. 
 
 Profit:
 
