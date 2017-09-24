@@ -9,7 +9,8 @@ Don't show this in any lists, but leave it in the database
 ### Skipped 
 Show it in the lists, but don't automatically try to download it 
 ### Remove 
-Remove it from the database 
+Remove it from the database
+For books, if the author is active, this is changed to Ignored   
 ### Delete  
 Remove it from the database, and delete from disc
 ### Active  
