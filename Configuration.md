@@ -72,7 +72,13 @@ Access key for GoodReads
 If you have an access key for GoogleBooks, enter it here.
 GoogleBooks has a different range of books to GoodReads for some authors.
 Try both and see which suits your library best.
- 
+
+### GoodReads Sync
+LazyLibrarian is supplied with a default goodreads api key which is read-only, and gives access to search functions.    
+If you want to sync your goodreads bookshelves with lazylibrarian you will need to get your own key and secret from https://www.goodreads.com/api/keys. Once you have your own key/secret enter them in lazylibrarian config and save the config. You can then obtain your goodreads oAuth token/secret to get write access to your goodreads account.  
+Press "Request oAuth1". A new goodreads window will open where you can confirm you want to give access to lazylibrarian. Once confirmed, press "Request oAuth2" to read and store the credentials in lazylibrarian config.  
+You can now configure the bookshelves to use. You can use existing goodreads shelves or lazylibrarian can create new ones. Lazylibrarian supports two shelves, one for books you want, and another for books you have. You can also define how often the sync should occur.  The "Test Authorisation" button will check your credentials are entered correctly.
+
 ## File Formats
 ### eBooks
 Comma separated list of file extensions for eBooks. Default epub, mobi, pdf
