@@ -301,7 +301,7 @@ How often to search rss feeds for wanted books/magazines. Does not run if nothin
 When items have been found and sent to the downloaders, how often should we check the download directory
 to see if they have arrived. If there are no items marked as "snatched" this job will not be run.
 * Version Check  
-How often to check for a new LazyLibrarian version.
+How often to check for a new LazyLibrarian version. Setting this to zero will also disable version check at startup.
 
 ## Folders
 * Base Destination Folder  
