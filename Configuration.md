@@ -9,6 +9,11 @@ eg localhost:5299
 ### Web Root
 Prefix for web. usually used with a proxy frontend
 eg /lazylib so you would hit ip:port/lazylib
+### Enable http proxy
+Set cherrypy tools.proxy.on True 
+Note this is not needed for nginx, and can cause redirects to 127.0.0.1 if set unnecessarily 
+### Enable https access to lazylibrarian 
+Allow login only over https
 
 ### Log Dir
 Where to store log files. We create a rolling log of 10 files, each around 200K
