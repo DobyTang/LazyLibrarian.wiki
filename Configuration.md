@@ -11,7 +11,7 @@ Prefix for web. usually used with a proxy frontend
 eg /lazylib so you would hit ip:port/lazylib
 ### Enable http proxy
 Set cherrypy tools.proxy.on True 
-Note this is not needed for nginx, and can cause redirects to 127.0.0.1 if set unnecessarily 
+Note this is usually not needed for nginx, or for transparent proxying, and can cause redirects to 127.0.0.1 if set unnecessarily. If it is set, and you are NOT using apache2, you will need to set PROXY_LOCAL in your config.ini to reflect the header in use. This config option is not available in the web interface.
 ### Enable https access to lazylibrarian 
 Allow login only over https
 
@@ -51,9 +51,10 @@ Current api is displayed, or you can generate a new api key or edit the generate
 
 ## Appearance
 ### Interface
-Currently LazyLibrarian ships with it's old default interface and a much more modern interface called "bookstrap" from https://github.com/warlord0/lazylibrarian.bookstrap.git
-which is a work in progress, and works much better with smaller screens than the default. 
+Currently LazyLibrarian ships with it's old default interface and a much more modern bookstrap interface 
+which works much better with smaller screens than the default. 
 It has many different themes available, the bookstrap theme selector is not visible in the default theme.
+Several newer features are ONLY available in the bookstrap interface, as some libraries used in the default interface are too old.
 ### Theme
 Choose the active theme here. Default or Bookstrap
 ## Buttons
