@@ -15,7 +15,7 @@ For books, if the author is active, this is changed to Ignored
 Remove it from the database, and delete from disc
 ### Active  
 Keep trying to find new issues of this magazine, or new books by this author.
-For magazines, download new issues. For books, download if author status is Wanted
+For magazines, download new issues. For books, download if author or series status is Wanted
 ### Paused  
 Stop looking for new issues of this magazine, or new books by this author
 ### Reset  
