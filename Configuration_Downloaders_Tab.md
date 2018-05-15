@@ -1,4 +1,3 @@
-# Downloaders
 All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
 # Usenet
 ## Use SABnzbd+
