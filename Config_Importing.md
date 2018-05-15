@@ -29,22 +29,23 @@ Comma separated list of file extensions for Magazines. Default pdf
 Most magazines seem to be pdf
 
 ## Various settings to do with importing books
-* Ignore books with future publication date
+* Ignore books with future publication date  
 Don't try to download them yet. Authors are rescanned periodically so the book will be un-ignored after the date passes
-* Ignore books with unknown publication date
+* Ignore books with unknown publication date  
 Goodreads sometimes has incomplete information, you can choose to ignore these books
-* Ignore books with no isbn
+* Ignore books with no isbn  
 If you don't ignore these we will try to look up the isbn elsewhere, which can be slow
-* Add ignored books to database
+* Add ignored books to database  
 For any of the above "Ignore" switches, you can add the book to the database marked as Ignored, or not create a database entry at all.
-* Try google image search as final option for missing book covers
+* Try google image search as final option for missing book covers  
 If all else fails, try google image. You will get a cover, but it might not be correct. Google always gives you something even if it can't find the book you want. You can always search for a cover manually.
-* Delete csv file or wishlist after successful import
+* Delete csv file or wishlist after successful import  
 Automatic tidy up. The list will not be deleted if any books in it could not be matched.
-* Blacklist failed downloads in history table
-This will allow an automatic retry of a different download. If the failure was a communication problem you might want to retry the same download, but if the failure was a corrupt file or an unwanted format you want to get a different download. Could be automated at a future date.
-* Blacklist processed downloads in history table
+* Blacklist failed downloads in history table  
+This will allow an automatic retry of a different download. If the failure was a communication problem you might want to retry the same download, but if the failure was a corrupt file or an unwanted format you want to get a different download. Could become automated at a future date.
+* Blacklist processed downloads in history table  
 If the download succeeded but you don't like the copy, you can mark the book as wanted again. If this box is not ticked you will probably download the same copy. Tick this box to force a different one.
+
 NOTE: The blacklists use the entries in the history table, so if you clear the history the blacklists will not work.
 
 ## Language
