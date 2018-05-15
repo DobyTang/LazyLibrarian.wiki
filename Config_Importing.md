@@ -1,4 +1,3 @@
-# Importing 
 ## Book Search API
 Currently only supports GoodReads and GoogleBooks
 ### GoodReads API
