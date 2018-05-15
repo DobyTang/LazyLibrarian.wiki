@@ -1,4 +1,3 @@
-# Interface
 ## Server Details
 ### Hostname
 Address of the machine LazyLibrarian is running on. Default 0.0.0.0  
