@@ -40,5 +40,14 @@ into the box marked "Magazine Title" on the top right of the page, and hit the "
 In case you want to call the magazine "UK BBC Radio Times" in your database, but only search for "Radio Times"
 ### Date Style
 Can be useful for filtering out badly named torrents. You can specify which date components must be in the download filename. Normally just leave this blank and we auto-detect.
+
+Issue date components are
+M - must contain a month name or number
+D - must contain a day number
+MM - must contain two month names (bi-monthly issues)
+V - must contain a volume number - use I and V if you need both
+I - must contain issue number
+Y - must contain a year
+
 ### Import and Export filter buttons
 To save and load your magazine filter settings if you need to rebuild your database or move to another machine.
