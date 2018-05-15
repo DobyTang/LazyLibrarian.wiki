@@ -1,10 +1,11 @@
 <img src="https://imgur.com/Y5nseq7.png" width="800">
 
-The menu bar has four buttons <img src="https://imgur.com/b1oiGTk.png" width="400"><br> 
+The menu bar has five buttons <img src="https://imgur.com/b1oiGTk.png" width="400"><br> 
 **[Force]** button searches your download providers for all ebooks marked "Wanted". You can also configure a task to do this at regular intervals in config.<br>
 **[Force Post Processing]** adds any books in your download directory to your library. You can also configure a task to do this at regular intervals in config.<br>
 **[LibraryScan]** will search your library (eBook Library Folder, defined in config) and add all the books it can find into your lazylibrarian database.<br>
-**[Recent Books]** shows a "wall" of cover images from the books in your library, most recently added books first. Clicking on a cover image in the wall will open the book.
+**[Additions]** shows a "wall" of cover images from the books in your library, most recently added books first. Clicking on a cover image in the wall will open the book.
+**[Downloads]** shows a "wall" of cover images from the books in your library, most recently downloaded books first. Clicking on a cover image in the wall will open the book.
 
 To the right of the buttons you might see a language selector <img src="https://imgur.com/zJjcL88.png" width="100"> This only appears if there are results in more than one language. 
 
