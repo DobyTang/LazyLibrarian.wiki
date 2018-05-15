@@ -23,13 +23,14 @@ Older log entries are deleted as necessary to stay in these limits.
 ### Log Limit
 This is how many lines of log to keep in memory for the on-screen display.
 Larger screen logs use more memory and are slower to display.
+### Log Files
+This is how many files to rotate.
+### Log Size
+This is maximum size of each file.
 ### Log Level
 0=Quiet, 1=Normal, 2=Debug
 Values larger than 2 are currently undefined and may change in later versions.
-Currently values larger than 2 mean the debug log is always on
-(it ignores the debug log button on the web interface)
-### Table Display Length
-How many lines to show per page in the tables. Use -1 to show all lines
+They are used for detailed debugging and produce a lot of output
 
 ## Proxy Details
 If you are behind a proxy, set these values as appropriate
@@ -37,9 +38,19 @@ If you are behind a proxy, set these values as appropriate
 ### Proxy Type
 
 ## Access Control
+### Enable user accounts
+Switch on user accounts so each user can have different access rights, and also save their own read/to-read bookmarks, specify their preferred book type etc. See separate wiki page.
+### Single user bypass login
+If you have user accounts enabled, but are the only user on your system, this will log you in automatically. Useful if you need user accounts for bookmarks
+
+If user accounts are NOT enabled...  
 User name and password for logging into the web interface
 ###  User Name
 ### Password
+
+If user accounts ARE enabled...
+### Contact email for administrator
+This is the email your users will use to contact you for lost passwords, requests etc.
 
 ## Startup
 ### Launch Browser
@@ -50,47 +61,82 @@ If ticked, allow api access to LazyLibrarian, see wiki api page for details.
 Current api is displayed, or you can generate a new api key or edit the generated one.
 
 ## Appearance
+A selection of display features can be turned on and off, disable the parts you don't need for a cleaner interface
+* Show Author Images
+* Show Book Images
+* Show Magazine Images
+* Show Series
+* Show Magazines
+* Show AudioBooks
+* Show column toggles
+* Show titles ignoring definite article (The, A)
+* Show author surname first
+
 ### Interface
-Currently LazyLibrarian ships with it's old default interface and a much more modern bookstrap interface 
-which works much better with smaller screens than the default. 
+Currently LazyLibrarian ships with it's old default interface (now called "legacy") and a much more modern bookstrap interface which works better with smaller screens than the default. 
 It has many different themes available, the bookstrap theme selector is not visible in the default theme.
-Several newer features are ONLY available in the bookstrap interface, as some libraries used in the default interface are too old.
+Several newer features are ONLY available in the bookstrap interface, as some libraries used in the default interface are too old. Development work and new features are likely to be bookstrap only.
 ### Theme
-Choose the active theme here. Default or Bookstrap
-## Buttons
-### Show Jobs
-Display a pop-up listing currently active LazyLibrarian tasks and their next runtimes
-Also gives info on cache usage and a count of wanted/snatched items.
-Jobs that are not relevant are not run and will not be listed here.
-eg if nothing is marked "wanted" the search tasks won't be run
-if nothing is marked "snatched" the post-process task won't run
-### Restart Jobs
-Reschedule all currently active jobs. Needed after changing any of the job intervals
+Choose the active theme here. Legacy or Bookstrap. Bookstrap is recommended.
+
+### System Info button
+Show basic details about the system lazylibrarian is running on, including some software version information. This info can be very useful when tracing bugs and is included by default in the lazylibrarian debug logs.
+
 ### Check Version
 We automatically check LazyLibrarian is up to date every time you start it, and also check every few days as set by the Version Check Interval in your config file. This button will confirm if you are up to date, or show a list of recent commits if you are not running the current version. 
+
+### User Admin
+This button is only visible if user accounts are enabled and takes you to a page where the admin can manage user accounts
 
 # Importing 
 ## Book Search API
 Currently only supports GoodReads and GoogleBooks
 ### GoodReads API
 Access key for GoodReads
+
+### GoodReads Sync
+LazyLibrarian is supplied with a default goodreads api key which is read-only, and gives access to search functions.    
+If you want to sync your goodreads bookshelves with lazylibrarian you will need to get your own key and secret from https://www.goodreads.com/api/keys. Once you have your own key/secret enter them in lazylibrarian config and save the config. You can then obtain your goodreads oAuth token/secret to get write access to your goodreads account.  
+You can select whether a book is allowed to be on both shelves. If using the default goodreads to-read/read shelves goodreads will override this and only allow the book on one shelf (you've either read it or you haven't) If using your own shelves they can be used as owned/read instead if you wish, so a book can be on both shelves.  
+Press "Request oAuth1". A new goodreads window will open where you can confirm you want to give access to lazylibrarian. Once confirmed, press "Request oAuth2" to read and store the credentials in lazylibrarian config.  
+You can now configure the bookshelves to use. You can use existing goodreads shelves or lazylibrarian can create new ones. Lazylibrarian supports two shelves, one for books you want, and another for books you have. You can also define how often the sync should occur.  The "Test Authorisation" button will check your credentials are entered correctly.
+
 ### GoogleBooks API
 If you have an access key for GoogleBooks, enter it here.
 GoogleBooks has a different range of books to GoodReads for some authors.
 Try both and see which suits your library best.
 
-### GoodReads Sync
-LazyLibrarian is supplied with a default goodreads api key which is read-only, and gives access to search functions.    
-If you want to sync your goodreads bookshelves with lazylibrarian you will need to get your own key and secret from https://www.goodreads.com/api/keys. Once you have your own key/secret enter them in lazylibrarian config and save the config. You can then obtain your goodreads oAuth token/secret to get write access to your goodreads account.  
-Press "Request oAuth1". A new goodreads window will open where you can confirm you want to give access to lazylibrarian. Once confirmed, press "Request oAuth2" to read and store the credentials in lazylibrarian config.  
-You can now configure the bookshelves to use. You can use existing goodreads shelves or lazylibrarian can create new ones. Lazylibrarian supports two shelves, one for books you want, and another for books you have. You can also define how often the sync should occur.  The "Test Authorisation" button will check your credentials are entered correctly.
+### LibraryThing Developer Key
+If you have one we can use it as another source for downloading covers. All other librarything functions that we use don't need a developer key.
 
 ## File Formats
 ### eBooks
 Comma separated list of file extensions for eBooks. Default epub, mobi, pdf
+### AudioBooks
+Comma separated list of file extensions for eBooks. Default mp3
+You may find m4a is also useful depending on your audiobooks
 ### Magazines
 Comma separated list of file extensions for Magazines. Default pdf  
 Most magazines seem to be pdf
+
+## Various settings to do with importing books
+* Ignore books with future publication date
+Don't try to download them yet. Authors are rescanned periodically so the book will be un-ignored after the date passes
+* Ignore books with unknown publication date
+Goodreads sometimes has incomplete information, you can choose to ignore these books
+* Ignore books with no isbn
+If you don't ignore these we will try to look up the isbn elsewhere, which can be slow
+* Add ignored books to database
+For any of the above "Ignore" switches, you can add the book to the database marked as Ignored, or not create a database entry at all.
+* Try google image search as final option for missing book covers
+If all else fails, try google image. You will get a cover, but it might not be correct. Google always gives you something even if it can't find the book you want. You can always search for a cover manually.
+* Delete csv file or wishlist after successful import
+Automatic tidy up. The list will not be deleted if any books in it could not be matched.
+* Blacklist failed downloads in history table
+This will allow an automatic retry of a different download. If the failure was a communication problem you might want to retry the same download, but if the failure was a corrupt file or an unwanted format you want to ret a different download. Could be automated at a future date.
+* Blacklist processed downloads in history table
+If the download succeeded but you don't like the copy, you can mark the book as wanted again. If this box is not ticked you will probably download the same copy. Tick this box to force a different one.
+NOTE: The blacklists use the entries in the history table, so if you clear the history the blacklists will not work.
 
 ## Language
 ### Import Languages
@@ -122,6 +168,13 @@ Alternatively you can supply a pre-built list of monthnames. Useful if you want 
 `[["en_GB.UTF-8", "en_GB.UTF-8", "es_ES.utf8", "es_ES.utf8"], ["january", "jan", "enero", "ene"], ["february", "feb", "febrero", "feb"], ["march", "mar", "marzo", "mar"], ["april", "apr", "abril", "abr"], ["may", "may", "mayo", "may"], ["june", "jun", "junio", "jun"], ["july", "jul", "julio", "jul"], ["august", "aug", "agosto", "ago"], ["september", "sep", "septiembre", "sep"], ["october", "oct", "octubre", "oct"], ["november", "nov", "noviembre", "nov"], ["december", "dec", "diciembre", "dic"]]`  
   
 Note that each language is listed twice, once with full month name and again with the "short" name, and all month names are lower-case and un-accented 
+
+## Date Formats
+* Format for Added Columns
+Dates when we added a book/magazine to the library
+* Format for Issue Date
+How to display magazine issue dates  
+Dates are stored internally in a format useful for sorting, but for display you might want to show something more readable. 
 
 # Downloaders
 All downloaders have a "test" button that does a basic connection test to make sure the settings are correct. 
@@ -265,7 +318,7 @@ LazyLibrarian expects the downloaders to put books/magazines here
 # Providers
 ## Newznab Providers
 For each newznab provider, enter the following details. When you fill a provider slot
-and save it, a new empty slot appears for another entry.
+and save it, a new empty slot appears.
 * URL  
 eg https://api.nzbplanet.net
 * API  
@@ -290,46 +343,49 @@ URL of feed, or feed with embedded credentials
 * Username  
 Login details are currently unused, pass credentials in the url if needed
 * Password  
+* NOTE: Goodreads wishlists or Listopia pages can also be entered as an RSS provider feed. They will be scanned periodically for changes like a true rss feed. As some lists can be quite long you can limit the number of pages to return
 
 ## Torrent Providers
 Currently only the built in sites are known to work.
 Feedback on other sites (working or not) would be appreciated.
 New sites _may_ be added on request
 
+## Direct Download Providers
+Currently only libgen is known to work. There are two default entries for libgen, so you can use the main search and also the foreignfiction search which gives results in a different format. Note that "foreign" in this context means non-russian
+
+## Blocked Providers button
+If a provider returns an error we block access to it for a limited time. Usually it's a communication error or a daily limit exceeded. The button shows a popup of blocked providers and allows you to unblock them if you wish rather than wait for the timer to expire.
+
 # Processing
 ## Intervals
 Setting an interval to zero will prevent the task from running 
 * NZB/Tor search  
-How often to search nzb or tor providers for wanted books/magazines. Does not run if nothing is marked as "wanted".
+How often to search nzb or tor providers for wanted books/magazines. Does not run if nothing is marked as "Wanted".
 * RSS Search  
-How often to search rss feeds for wanted books/magazines. Does not run if nothing is marked as "wanted".
+How often to search rss feeds for wanted books/magazines. The Goodreads wishlists / Listopia always run, but the RSS feed entries only run if something is marked as "Wanted"  
 * Post Processing  
 When items have been found and sent to the downloaders, how often should we check the download directory
 to see if they have arrived. If there are no items marked as "snatched" this job will not be run.
 * Version Check  
 How often to check for a new LazyLibrarian version. Setting this to zero will also disable version check at startup.
+* Auto Update to new version
+Only applies to the automated update check. The manual check will not auto update, it gives you the option.
 
-## Folders
-* Base Destination Folder  
-This is where you store your book library. May be an existing shared Calibre Library.
-* Alternate Import/Export Folder  
-Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing. Books in this directory should contain embedded metadata, or the directory should contain an .opf file with the same name as the book. Lazylibrarian will try to import the book (and if necessary the author) into the library using the author and title in the metadata. As a last resort LazyLibrarian will try to work out the author and title from the filename by matching it to the naming style in "eBookDestination File", see below.  
-Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
-Wishlists are csv files containing author and book_title, optionally isbn or bookID, other fields ignored.
-Note that the first field should contain a unique key which could be bookid or isbn, or just a simple counter.  
-* eBook Destination Folder  
-Naming style when creating new subdirectories in the book library (a.k.a. the base destination folder)
-* eBook Destination File  
-Naming style for new books in the above folder
-* Keep Original Files  
-If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
-_copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
-downloaded versions will be deleted. 
-* Only import one book format  
-If ticked, and an nzb or torrent contains multiple formats of a book, only import one format. LazyLibrarian will import the first matching format from the ebook format list. If unticked, import all formats found in the list.
-eg if a download contains the same book as mobi,epub,azw3  and your ebook format list is  epub,mobi  
-with the option ticked you will import epub (first match in the ebook format list)  
-with the option unticked you will import mobi,epub but not azw3 as that's not in the ebook format list
+## Status
+* Missing Book Status  
+When you scan the library or add an author, if a book has been removed since the last scan what should we 
+set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
+"I've got it, but I've moved it since you last looked"  "Skipped" and "Ignored" can be used to filter books
+into ones you don't want (yet) and ones you never want.  
+
+* New Book Status  
+When we update an author, what status should we set all the new books to. 
+* New AudioBook Status
+Same options as for New Book Status
+* New Authors Book Status
+When you add a new author, what status should we set their back-catalog. The first time you do a library scan you probably don't want to set "Wanted" as it will try to download every book by every author (except the books you've already got in your library)
+ 
+
 
 * Calibredb import program  
 If you use Calibre and LazyLibrarian on the same machine and they share the same books, put the full pathname of  your calibredb program here, or just calibredb if it's in your system path. LazyLibrarian will not import the books, it will ask calibredb to import the books and then update the LazyLibrarian database to match.
@@ -346,6 +402,36 @@ The calibre content server address should look like http://hostname:port/#librar
 * Calibre Auto Add  
 If you use Calibre on a different machine, or want to maintain separate LazyLibrarian and Calibre libraries, complete this to have LazyLibrarian downloaded books added into the Calibre library. Set Calibre to watch this directory for new books arriving. This should _not_ be used if your LazyLibrarian base destination folder is already an existing Calibre library or you will end up with two copies of each book. In this case use the calibredb option above.
 
+## Folders
+* Base Destination Folder  
+This is where you store your book library. May be an existing shared Calibre Library.
+* Alternate Import/Export Folder  
+Temporary directory to import new ebooks, one at a time or multiple books if each is in their own subdirectory. LazyLibrarian may delete the directory after importing. Books in this directory should contain embedded metadata, or the directory should contain an .opf file with the same name as the book. Lazylibrarian will try to import the book (and if necessary the author) into the library using the author and title in the metadata. As a last resort LazyLibrarian will try to work out the author and title from the filename by matching it to the naming style in "eBookDestination File", see below.  
+Also used as a directory to write a wishlist into (list of wanted books) or to import a wishlist from.
+Wishlists are csv files containing author and book_title, optionally isbn or bookID, other fields ignored.
+  
+### Name Formatting
+* Series Pattern
+* Series Name Pattern
+* Series Number Pattern
+Allows a flexible display of series details in book filenames or foldernames eg (Lord of the Rings Book #1)
+
+* eBook/AudioBook Foldername Pattern  
+Naming style when creating new subdirectories in the book library (a.k.a. the base destination folder)
+* eBook Filename Pattern  
+Naming style for new books in the above folder
+* AudioBook Filename Pattern
+Naming style for audiobooks as they may be in multiple chapters or parts
+* Keep Original Files  
+If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
+_copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
+downloaded versions will be deleted. 
+* Only import one book format  
+If ticked, and an nzb or torrent contains multiple formats of a book, only import one format. LazyLibrarian will import the first matching format from the ebook format list. If unticked, import all formats found in the list.
+eg if a download contains the same book as mobi,epub,azw3  and your ebook format list is  epub,mobi  
+with the option ticked you will import epub (first match in the ebook format list)  
+with the option unticked you will import mobi,epub but not azw3 as that's not in the ebook format list
+
 * Magazine Destination Folder  
 Naming style for magazine folders, either inside the book library, or in a separate folder 
  
@@ -355,8 +441,12 @@ Naming style for new magazine issues in the above folder
 * Magazines Inside Book Folder  
 Leave unticked if the magazine folder is a full path to a directory.
 Tick if the magazine folder is a sub-folder inside the book library.
-Magazine sub-folder names should start with an underscore so we can identify them as containing 
-magazines rather than books,so we ignore them on a book scan.
+Magazine sub-folder names should start with an underscore or a period, or should contain the special file .ll_ignore  so we can identify them as containing magazines rather than books and ignore them on a book scan.
+
+* Quick open single issues of magazines
+If only one issue available, open it, otherwise show a page for the magazine title with just the one issue
+
+
 
 ## Miscellaneous
 * Cache Expire After  
@@ -397,16 +487,6 @@ If you keep multiple versions of the same book in your library, eg a mobi and an
 When scanning the library, if a book is found by an author who isn't already in the database, should 
 LazyLibrarian add the author and list all their books in the database.
 
-* Missing Book Status  
-When you scan the library or add an author, if a book has been removed since the last scan what should we 
-set it's status to? Skipped Wanted Have Ignored. "Wanted" will try to re-download the book. "Have" means 
-"I've got it, but I've moved it since you last looked"  "Skipped" and "Ignored" can be used to filter books
-into ones you don't want (yet) and ones you never want.  
-
-* New Book Status  
-When you scan the library or add an author, what status should we set all the books to. That's all the 
-books by the author(s) that you don't have in the library. Skipped Wanted Have Ignored. The first time
-you do a library scan you probably don't want to set "Wanted" as it will try to download every book by every author (except the books you've already got in your library). You might want to put "Wanted" on subsequent scans to auto-grab new books, or on adding a single new author to grab all their books. 
 
 # Notifications
 For all the notifiers, Notify on Snatch sends a message whenever a book/magazine is sent to one of the
