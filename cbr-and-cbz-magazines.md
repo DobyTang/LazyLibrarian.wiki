@@ -7,5 +7,6 @@ http://www.rarlab.com/rar_add.htm
 and compile (you may need to rename the makefile that you want to use according to your OS) and install it from there: Note that for lazylibrarian we need the library sources, not the binary.  
 $ make lib  
 $ sudo make install-lib  
+$ sudo ldconfig
 
 For Windows you can also download the already compiled library (http://www.rarlab.com/rar/UnRARDLL.exe).
