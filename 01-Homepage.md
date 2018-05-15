@@ -19,12 +19,7 @@ Clicking each of these shows/hides the relevant column. Useful on small screens.
 On the left below this is a row selector <img src="https://imgur.com/f6v1r4K.png" width="120"> where you can choose how many columns to show per page.
 
 There are checkboxes on the left of the author images, and a selector (not shown in screenshot) where you can change the status of the authors from Active/Wanted/Ignored/Paused/Remove/Delete  
-Active = monitor periodically for new books  
-Wanted = monitor and try to download all new books  
-Ignored = Do not show in list  
-Paused = do not monitor this author any more  
-Remove = remove author from database  
-Delete = remove author and delete all books
+See the wiki page on Status Choices for what the various statuses mean. Use the tickboxes on the left column to select which authors to change and then press Go
 
 On the right is a result filter <img src="https://imgur.com/CttWVqj.png" width="150">. The filter contents are retained until you exit the program, or the 'x' clears the filter. You can filter on any text in any column of the table, eg author name, book title, series, dates, number of books, or book status.
 
