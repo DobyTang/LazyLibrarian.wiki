@@ -18,6 +18,14 @@ Clicking each of these shows/hides the relevant column. Useful on small screens.
 
 On the left below this is a row selector <img src="https://imgur.com/f6v1r4K.png" width="120"> where you can choose how many columns to show per page.
 
+There are checkboxes on the left of the author images, and a selector (not shown in screenshot) where you can change the status of the authors from Active/Wanted/Ignored/Paused/Remove/Delete  
+Active = monitor periodically for new books  
+Wanted = monitor and try to download all new books  
+Ignored = Do not show in list  
+Paused = do not monitor this author any more  
+Remove = remove author from database  
+Delete = remove author and delete all books
+
 On the right is a result filter <img src="https://imgur.com/CttWVqj.png" width="150">. The filter contents are retained until you exit the program, or the 'x' clears the filter. You can filter on any text in any column of the table, eg author name, book title, series, dates, number of books, or book status.
 
 Below this is the table of results. This defaults to sorting on ascending author name. Clicking on a column header sorts the table on that column. Clicking the column header again toggles ascending/descending sort. It is not possible to sort on more than one column, and not all columns allow sorting, eg sort on image is not useful, but clicking on the author image will show a larger image. Clicking on an author name takes you to a page with author details and a list of their books. Clicking on a book title takes you to the book page on Goodreads/GoogleBooks.
