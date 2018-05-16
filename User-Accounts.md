@@ -35,3 +35,7 @@ Custom permissions are a bitmask, used as follows...
 Default admin setting is everything enabled  
 Default guest setting is ebooks/audiobooks/magazines/series/download  
 Default friend is guest plus search/change_status
+
+Each user has their own "sync to calibre" lists where their bookmarks can be synced. Only admin can set these up as the column names need to be unique so one user cannot overwrite anothers bookmarks.
+
+Each user can also specify their preferred download type which is used in preference to the system default type (leftmost entry in the booktypes list). eg if the user has a kindle they can ask for mobi when they click "Open" even if the system default is epub. If their chosen default isn't available, or if they haven't set a preference, they get a popup offering other choices
