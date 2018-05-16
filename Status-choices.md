@@ -20,3 +20,9 @@ For magazines, download new issues. For books, download if author or series stat
 Stop looking for new issues of this magazine, or new books by this author
 ### Reset  
 Look for old issues (not just newer than latest issue) 
+### Read
+I have read this book, show a bookmark saying so
+### To-Read
+I want to read this book, show a bookmark to remind me
+### Unread
+Remove the bookmarks for this book
