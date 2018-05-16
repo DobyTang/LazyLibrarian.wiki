@@ -7,4 +7,4 @@ The server you are trying to reach requires (SNI) Server Name Indication and wil
 
 You may need to upgrade to a more recent version of python 2.7, and also make sure you have the additional modules mentioned in the previous answer (pycrypto, pyasn1, ndg-httpsclient)
 
-Note that lazylibrarian at present _does not work_ under python 3
+Note that GoodReads has issued a notice that at some future date they will enforce https only access to their api, and at that point lazylibrarian will not be able to use their service without these libraries. 
