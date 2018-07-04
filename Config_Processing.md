@@ -64,7 +64,24 @@ Naming style when creating new subdirectories in the book library (a.k.a. the ba
 * eBook Filename Pattern  
 Naming style for new books in the above folder
 * AudioBook Filename Pattern
-Naming style for audiobooks as they may be in multiple chapters or parts
+Naming style for audiobooks as they may be in multiple chapters or parts  
+
+**Variables** - not all are available in all fields  
+$Author - author name as stored in the database  
+$Title - book title as stored in the database  
+$Series - Formatted series name/number  eg (Lord of the Rings #2) if either $SerName or $SerNum are not empty  
+$SerName - Series name as supplied by goodreads, or empty string  
+$SerNum - Series number as supplied by goodreads, or empty string  
+$FmtName - Formatted series name or empty string  eg **Series: Lord of the Rings**  
+$FmtNum - Formatted series number or empty string  eg **Book #2** or **- 02 -**  
+$PadNum - zero padded series number or empty string  eg **02**  
+$Abridged - If state known returns **(Abridged)** or **(Unabridged)** or empty string  
+$$ - Inserts a space. Only needed on the start or end of a format string if you want spaces inbetween  
+NOTE: If series number is not numeric (eg Book Two) it gets added to series name and series number returns empty string  
+Example:
+$Series `($SerName$FmtNum)`  and $FmtNum `$$#$PadNum`  will produce `(Lord of the Rings #02)`
+or if the number isn't known `(Lord of the Rings)` as the space and hash are part of the $FmtNum expression which is empty if there is no series number
+
 * Keep Original Files  
 If ticked, books found by the downloaders or placed in the Alternate Import Folder will be
 _copied_ into the library. If NOT ticked they will be _moved_ into the library, ie the original
