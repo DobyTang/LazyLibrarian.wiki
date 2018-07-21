@@ -75,6 +75,8 @@ $SerNum - Series number as supplied by goodreads, or empty string
 $FmtName - Formatted series name or empty string  eg **Series: Lord of the Rings**  
 $FmtNum - Formatted series number or empty string  eg **Book #2** or **- 02 -**  
 $PadNum - zero padded series number or empty string  eg **02**  
+$PubYear - year of publication of the book (if known) or empty string  
+$SerYear - year of publication of the first book in the series (if known) or empty string  
 $Abridged - If state known returns **(Abridged)** or **(Unabridged)** or empty string  
 $$ - Inserts a space. Only needed on the start or end of a format string if you want spaces inbetween  
 NOTE: If series number is not numeric (eg Book Two) it gets added to series name and series number returns empty string  
