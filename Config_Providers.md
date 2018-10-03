@@ -15,7 +15,7 @@ URL of the torznab/jackett indexer
 * API  
 Your api key for the torznab/jackett indexer
 
-## RSS Providers
+## RSS/WishList Providers
 Only plain rss feeds or rss feeds with embedded credentials are known to work, eg  
 http://kat.cr/books/?rss=1  
 https://www.usenet-crawler.com/rss?t=7020&dl=1&i=xxxxxx&r=xxxxxxxxxxxxxxxxxxxxxxxx  
@@ -25,7 +25,7 @@ URL of feed, or feed with embedded credentials
 * Username  
 Login details are currently unused, pass credentials in the url if needed
 * Password  
-* NOTE: Goodreads wishlists or Listopia pages can also be entered as an RSS provider feed. They will be scanned periodically for changes like a true rss feed. As some lists can be quite long you can limit the number of pages to return
+* NOTE: Goodreads RSS wishlists or Listopia html pages can also be entered as an RSS provider feed, as can New York Times best-sellers pages, eg https://www.nytimes.com/books/best-sellers/ These will be scanned periodically for changes like a true rss feed, and lazylibrarian will attempt to download all books found in the list. As some listopia lists can be quite long you can limit the number of pages to return
 
 ## Torrent Providers
 Currently only the built in sites are known to work.
