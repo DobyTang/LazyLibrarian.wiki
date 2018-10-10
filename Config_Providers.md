@@ -33,7 +33,15 @@ Feedback on other sites (working or not) would be appreciated.
 New sites _may_ be added on request
 
 ## Direct Download Providers
-Currently only libgen is known to work. There are two default entries for libgen, so you can use the main search and also the foreignfiction search which gives results in a different format. Note that "foreign" in this context means non-russian
+Currently only libgen is available. There are two entries for libgen, so you can use the main search and also the foreignfiction search which gives results in a different format. Note that "foreign" in this context means non-russian
+
+## Priorities
+Most providers have an optional Priority setting. If the same download is available from more than one provider we request it from the one with the highest priority. This means you can prefer nzb over torrent, one torrent source over another etc. Note that downloads are ranked according to how closely they match the required author/title first, priority is the second filter. This means if there are equally good matches at more than one provider the priority is used to decide, otherwise we grab the "best" match ignoring any priority settings.
+
+## Types
+Valid types are one or more of (A)udio (E)book (M)agazine
+We will only search the provider for an ebook if there is an E in the Types entry for the provider. This means you can skip searching providers that aren't relevant, eg libgen doesn't do audiobooks
+For a wishlist, the types entry is used when searching for entries in the wishlist, ie you can just download the New York Times best sellers as audiobooks if you want.
 
 ## Blocked Providers button
 If a provider returns an error we block access to it for a limited time. Usually it's a communication error or a daily limit exceeded. The button shows a popup of blocked providers and allows you to unblock them if you wish rather than wait for the timer to expire.
